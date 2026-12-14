@@ -3,198 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>طلّة Talla — استوديو المصور</title>
-<meta name="theme-color" content="#1B1F3B">
+<title>طلّة · Talla</title>
+<meta name="description" content="طلّة: كل ضيف يلقى صوره بلحظة · Talla: every guest finds their photos in a moment">
+<meta name="theme-color" content="#0D1022">
 <meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="طلّة">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icon-180.png">
-<link rel="stylesheet" href="styles.css?v=202612141148">
+<link rel="preload" href="fonts/web/plex-ar-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/web/reem-ar-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=202612141500">
 </head>
-<body class="studio">
-<header class="bar"><div class="wrap">
-  <a class="logo" href="#/"><span class="mark"></span><span data-i18n="brand"></span> <small>STUDIO</small></a>
-  <div class="row bar-end"><span class="small bar-sub" id="barAccount"></span><button class="lang-btn" id="langBtn" data-i18n="a_lang"></button></div>
-</div></header>
-
-<main class="wrap studio-main">
-  <div id="flash" class="msg err hidden" role="alert"></div>
-
-  <!-- ═════ الربط بحساب Google ═════ -->
-  <section id="vConnect" class="hidden">
-    <div class="card narrow">
-      <p class="eyebrow">TALLA · STUDIO</p>
-      <h2 data-i18n="c_title"></h2>
-      <p class="muted" data-i18n="c_lead"></p>
-      <ol class="steps">
-        <li><span data-i18n="c_step1"></span> <a href="setup.html" target="_blank" rel="noopener" class="gold-link" data-i18n="c_guide"></a></li>
-        <li data-i18n="c_step2"></li>
-        <li data-i18n="c_step3"></li>
-      </ol>
-      <label for="cUrl" data-i18n="c_url"></label>
-      <input id="cUrl" type="url" dir="ltr" autocomplete="off" data-i18n-ph="c_urlPh">
-      <div id="cKeyBox" class="hidden">
-        <p class="msg info small" data-i18n="c_keyNeeded"></p>
-        <label for="cKey" data-i18n="c_key"></label>
-        <input id="cKey" type="text" dir="ltr" autocomplete="off" data-i18n-ph="c_keyPh">
-      </div>
-      <div id="cErr" class="msg err small hidden" role="alert"></div>
-      <button class="btn btn-gold btn-lg btn-block mt20" id="cGo" data-i18n="c_connect"></button>
-    </div>
-    <div class="card narrow mt18 hidden" id="cKeyShow">
-      <h3 data-i18n="c_keyTitle"></h3>
-      <p class="small muted" data-i18n="c_keyText"></p>
-      <div class="keyline"><code id="cKeyVal" dir="ltr"></code><button class="btn btn-ghost btn-sm" id="cKeyCopy" data-i18n="copy"></button></div>
-      <button class="btn btn-navy btn-block mt14" id="cKeyOk" data-i18n="c_keyDone"></button>
-    </div>
-  </section>
-
-  <!-- ═════ المناسبات ═════ -->
-  <section id="vEvents" class="hidden">
-    <div class="row ev-head"><h2 class="display" data-i18n="ev_title"></h2><span class="spacer"></span><button class="btn btn-gold btn-sm" id="evNewBtn" data-i18n="ev_new"></button></div>
-    <div class="card hidden" id="evForm">
-      <label for="nName" data-i18n="ev_name" class="mt0"></label><input id="nName" type="text" maxlength="80" data-i18n-ph="ev_namePh">
-      <label for="nSub" data-i18n="ev_sub"></label><input id="nSub" type="text" maxlength="80" data-i18n-ph="ev_subPh">
-      <label for="nStudio" data-i18n="ev_studio"></label><input id="nStudio" type="text" maxlength="60" data-i18n-ph="ev_studioPh">
-      <div class="row mt18"><button class="btn btn-navy" id="nCreate" data-i18n="ev_create"></button><button class="btn btn-ghost" id="nCancel" data-i18n="cancel"></button></div>
-    </div>
-    <div id="evList" class="ev-list mt18"></div>
-    <p class="muted center hidden" id="evEmpty" data-i18n="ev_empty"></p>
-    <div class="center mt22"><span class="spinner dark hidden" id="evSpin"></span></div>
-  </section>
-
-  <!-- ═════ مناسبة ═════ -->
-  <section id="vEvent" class="hidden">
-    <a href="#/" class="backlink">‹ <span data-i18n="ev_all"></span></a>
-    <div class="row ev-head"><h2 id="eName" class="display"></h2><span id="eClosed" class="pill red hidden" data-i18n="a_closed"></span></div>
-    <p class="muted small m0" id="eSub"></p>
-    <div class="tabs" id="evTabs" role="tablist">
-      <button data-t="overview" class="on" data-i18n="a_tabOverview"></button>
-      <button data-t="photos" id="tabPhotos"></button>
-      <button data-t="design" data-i18n="a_tabDesign"></button>
-      <button data-t="settings" data-i18n="a_tabSettings"></button>
-    </div>
-
-    <div id="t-overview">
-      <div class="grid cols-4" id="eStats"></div>
-      <div class="grid cols-2 mt18">
-        <div class="card">
-          <h3 data-i18n="a_upload"></h3>
-          <label class="drop" id="drop">
-            <span class="drop-icon" aria-hidden="true"></span>
-            <b data-i18n="a_drop"></b>
-            <span class="small muted" data-i18n="a_dropSub"></span>
-            <input type="file" id="files" multiple accept="image/*" class="vh">
-          </label>
-          <div class="engine" data-engine></div>
-          <div id="upBox" class="up hidden">
-            <div class="row"><b class="small" id="upTitle"></b><span class="spacer"></span><button class="textlink small hidden" id="upClear" data-i18n="up_clear"></button></div>
-            <div class="progress"><i id="upBar"></i></div>
-            <p class="small muted m0" id="upNote" data-i18n="up_keepOpen"></p>
-            <div id="upDone" class="msg ok small hidden"></div>
-            <button class="btn btn-navy btn-sm hidden" id="upRetry" data-i18n="up_retry"></button>
-            <ul class="queue" id="queue"></ul>
-          </div>
-        </div>
-        <div class="card">
-          <h3 data-i18n="a_guestLink"></h3>
-          <div class="row qr-row">
-            <div id="qrMini"></div>
-            <div class="qr-side">
-              <p class="small" data-i18n="qr_note"></p>
-              <div class="keyline"><code id="gLink" dir="ltr"></code><button class="btn btn-ghost btn-sm" id="gCopy" data-i18n="copy"></button></div>
-              <div class="row mt10">
-                <a class="btn btn-gold btn-sm" id="goGuest" target="_blank" rel="noopener" data-i18n="a_openGuest"></a>
-                <button class="btn btn-ghost btn-sm" id="goDesign" data-i18n="a_designQr"></button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div id="t-photos" class="hidden">
-      <div class="card">
-        <p class="small muted hidden" id="phHint" data-i18n="ph_boxes"></p>
-        <p class="muted center hidden" id="phEmpty" data-i18n="ph_empty"></p>
-        <p class="muted center hidden" id="phLoading"><span class="spinner dark"></span> <span data-i18n="ph_loading"></span></p>
-        <div id="photoGrid" class="photos"></div>
-      </div>
-    </div>
-
-    <div id="t-design" class="hidden">
-      <div class="designer">
-        <div class="card">
-          <label data-i18n="d_template" class="mt0"></label>
-          <div class="swatches" id="swatches"></div>
-          <label for="dTitle" data-i18n="d_title"></label><input id="dTitle" type="text" maxlength="80">
-          <label for="dSub" data-i18n="d_subtitle"></label><input id="dSub" type="text" maxlength="80">
-          <label for="dPhrase" data-i18n="d_phrase"></label><select id="dPhrase"></select>
-          <div id="customBox" class="hidden">
-            <label for="dCustomAr" data-i18n="d_customAr"></label><input id="dCustomAr" type="text" dir="rtl" maxlength="60">
-            <label for="dCustomEn" data-i18n="d_customEn"></label><input id="dCustomEn" type="text" dir="ltr" maxlength="60">
-          </div>
-          <label data-i18n="d_languages"></label>
-          <div class="seg" id="dLangs"><button data-v="both" data-i18n="d_both"></button><button data-v="ar" data-i18n="d_ar"></button><button data-v="en" data-i18n="d_en"></button></div>
-          <label data-i18n="d_logo"></label>
-          <div class="row">
-            <label class="btn btn-navy btn-sm m0"><span data-i18n="d_logoUpload"></span><input type="file" id="logoFile" accept="image/*" class="vh"></label>
-            <button class="btn btn-ghost btn-sm" id="logoRemove" data-i18n="d_logoRemove"></button>
-          </div>
-          <p class="small muted m0" data-i18n="d_logoNote"></p>
-          <label class="check small"><input type="checkbox" id="dPlate"> <span data-i18n="d_logoPlate"></span></label>
-        </div>
-        <div>
-          <div class="seg mb12" id="formats"></div>
-          <div class="preview-stage"><div class="preview-svg" id="preview"></div></div>
-          <div class="row mt14">
-            <button class="btn btn-gold" id="dlPng" data-i18n="d_download"></button>
-            <span class="small" id="dlStatus"></span>
-          </div>
-          <p class="small muted" data-i18n="d_dlNote"></p>
-        </div>
-      </div>
-    </div>
-
-    <div id="t-settings" class="hidden">
-      <div class="grid cols-2">
-        <div class="card">
-          <h3 data-i18n="st_event"></h3>
-          <label for="sName" data-i18n="ev_name" class="mt0"></label><input id="sName" type="text" maxlength="80">
-          <label for="sSub" data-i18n="ev_sub"></label><input id="sSub" type="text" maxlength="80">
-          <label for="sStudio" data-i18n="st_studio"></label><input id="sStudio" type="text" maxlength="60">
-          <label for="sCode" data-i18n="st_code"></label><input id="sCode" type="text" inputmode="numeric" maxlength="12" data-i18n-ph="st_codePh">
-          <p class="small muted m0" data-i18n="st_codeSub"></p>
-        </div>
-        <div class="card">
-          <label class="check mt0"><input type="checkbox" id="sClosed"> <span><b data-i18n="st_closed"></b><br><span class="small muted" data-i18n="st_closedSub"></span></span></label>
-          <label class="check"><input type="checkbox" id="sGroup"> <span><b data-i18n="st_group"></b><br><span class="small muted" data-i18n="st_groupSub"></span></span></label>
-          <label class="check"><input type="checkbox" id="sBrand"> <span data-i18n="st_brand"></span></label>
-          <div class="row mt18"><button class="btn btn-navy" id="sSave" data-i18n="st_save"></button><span class="small" id="sStatus"></span></div>
-          <hr class="rule">
-          <h3 data-i18n="st_conn"></h3>
-          <p class="small muted" id="sAccount"></p>
-          <button class="btn btn-danger btn-sm" id="sDisconnect" data-i18n="c_disconnect"></button>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<div class="lightbox hidden" id="lb" role="dialog" aria-modal="true">
-  <div class="lb-top"><button class="lang-btn" id="lbClose" aria-label="close">✕</button><span class="small" id="lbInfo"></span></div>
-  <div class="lb-stage"><div class="lb-fig"><img id="lbImg" alt=""><div id="lbBoxes"></div></div></div>
-  <div class="lb-bot"><button class="btn btn-danger btn-sm" id="lbDelete" data-i18n="ph_delete"></button></div>
-</div>
-<div class="modal hidden" id="confirmBox"><div class="card"><p id="confirmMsg"></p>
-  <div class="row center-row"><button class="btn btn-navy btn-sm" id="confirmYes" data-i18n="yes"></button><button class="btn btn-ghost btn-sm" id="confirmNo" data-i18n="no"></button></div></div></div>
-<div class="toast hidden" id="toast" role="status"></div>
-
-<script src="js/i18n.js?v=202612141148"></script>
-<script src="js/api.js?v=202612141148"></script>
-<script src="lib/qrcode.js?v=202612141148"></script>
-<script src="js/poster.js?v=202612141148"></script>
-<script src="js/face.js?v=202612141148"></script>
-<script src="js/img.js?v=202612141148"></script>
-<script src="js/studio.js?v=202612141148"></script>
+<body>
+<div id="app" class="app"></div>
+<noscript><p style="padding:24px;text-align:center">طلّة تحتاج JavaScript · Talla needs JavaScript</p></noscript>
+<script src="js/config.js?v=202612141500"></script>
+<script src="js/i18n.js?v=202612141500"></script>
+<script src="js/icons.js?v=202612141500"></script>
+<script src="lib/qrcode.js?v=202612141500"></script>
+<script src="lib/face-api.js?v=202612141500"></script>
+<script src="js/face.js?v=202612141500"></script>
+<script src="js/img.js?v=202612141500"></script>
+<script src="js/poster.js?v=202612141500"></script>
+<script src="js/mockdrive.js?v=202612141500"></script>
+<script src="js/gdrive.js?v=202612141500"></script>
+<script src="js/gauth.js?v=202612141500"></script>
+<script src="js/cloud.js?v=202612141500"></script>
+<script src="js/backend.js?v=202612141500"></script>
+<script src="js/app.js?v=202612141500"></script>
 </body>
 </html>
