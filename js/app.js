@@ -388,7 +388,8 @@ function meScreen() {
       ${standalone ? "" : `<div class="li"><span class="lic">${I.phone}</span><span class="grow"><span class="t">${esc(t("me_install"))}</span><span class="s">${esc(t("me_installSub"))}</span></span></div>`}
       <button class="li danger" id="mOut"><span class="lic">${I.out}</span><span class="grow"><span class="t">${esc(t(B.demo ? "me_demoOut" : "me_out"))}</span></span></button>
     </div></div>
-    <p class="hint center mt24">طلّة · Talla ${esc(C.VERSION || "")}</p>`);
+    <p class="hint center mt24">طلّة · Talla ${esc(C.VERSION || "")}</p>
+    <p class="hint center"><a href="privacy.html" target="_blank" rel="noopener">${t("privacy")}</a> · <a href="terms.html" target="_blank" rel="noopener">${t("terms")}</a></p>`);
   bindTop();
   $("bk").onclick = () => { location.hash = "#/"; };
   let logo = profile.logo || "";

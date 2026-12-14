@@ -60,7 +60,7 @@ root.innerHTML = `
     </section>
     <div class="center mt24"><button class="textbtn hidden" id="forget"></button></div>
     <section class="studio-card hidden" id="stCard"><span class="st-by" id="stBy"></span><img class="st-logo hidden" id="stLogo" alt=""><h3 class="disp" id="stName"></h3><div class="st-links" id="stLinks"></div><a class="st-addr hidden" id="stAddr" target="_blank" rel="noopener"></a></section>
-    <footer class="g-foot hidden" id="tallaFoot"><span id="byL"></span><span class="wm" id="wmFoot"></span></footer>
+    <footer class="g-foot hidden" id="tallaFoot"><span id="byL"></span><span class="wm" id="wmFoot"></span><a class="g-pv" id="pvL" href="privacy.html" target="_blank" rel="noopener"></a></footer>
   </main>
   <div class="savebar hidden" id="saveBar"><div class="inner"><button class="btn btn-gold btn-lg btn-block" id="saveAll"></button><p class="hint" id="saveHint"></p></div></div>
   <div class="lb hidden" id="lb" role="dialog" aria-modal="true">
@@ -133,7 +133,7 @@ function texts() {
   $("searchingL").textContent = t("g_searching");
   $("noneSub").textContent = t("g_noneSub"); $("bestL").textContent = t("g_best"); $("bestNew").textContent = t("g_newBadge");
   $("refreshBtn").textContent = t("g_refresh"); $("newSelfie").textContent = t("g_newSelfie");
-  $("forget").textContent = t("g_forget"); $("byL").textContent = t("g_poweredBy");
+  $("forget").textContent = t("g_forget"); $("byL").textContent = t("g_poweredBy"); $("pvL").textContent = t("privacy");
   $("lbClose").setAttribute("aria-label", t("close"));
   header(); paintEngine();
   if (screen === "sResults") render(false);
