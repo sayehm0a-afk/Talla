@@ -1,7 +1,26 @@
 // طلّة — مصمم الباركود (نفس قوالب نسخة العرض) مع باركود حقيقي لرابط المناسبة.
 (function () {
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-let P = { qr: [], design: {}, code: "", brand: true, studio: "" };
+let P = { qr: [], design: {}, code: "", brand: true, studio: "", contact: {} };
+/* contact row under the QR: icon + handle, centred, shrinking to fit */
+const ROW = ["instagram", "snapchat", "tiktok", "x", "phone", "whatsapp", "website"];
+function contactRow(cx, y, maxW, size, color) {
+  const c = P.contact || {}, G = (window.TallaIcons && window.TallaIcons.glyph) || {};
+  let items = ROW.filter((k) => c[k] && G[k]);
+  if (c.phone && c.whatsapp && c.phone === c.whatsapp) items = items.filter((k) => k !== "whatsapp");
+  items = items.slice(0, 4).map((k) => ({ k, txt: ["phone", "whatsapp", "website"].includes(k) ? c[k] : "@" + c[k] }));
+  if (!items.length) return "";
+  const widthAt = (sz) => items.reduce((a, it) => a + sz * 1.25 + it.txt.length * sz * 0.52, 0) + (items.length - 1) * sz * 1.5;
+  let sz = size; while (sz > size * 0.5 && widthAt(sz) > maxW) sz *= 0.92;
+  let x = cx - widthAt(sz) / 2, out = "";
+  for (const it of items) {
+    out += `<g transform="translate(${x.toFixed(2)} ${(y - sz * 0.86).toFixed(2)}) scale(${(sz / 24 * 1.05).toFixed(4)})" fill="none" stroke="${color}" color="${color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${G[it.k]}</g>`;
+    x += sz * 1.25;
+    out += `<text x="${x.toFixed(2)}" y="${y.toFixed(2)}" text-anchor="start" font-family="IBM Plex Sans Arabic" font-size="${sz.toFixed(2)}" fill="${color}">${esc(it.txt)}</text>`;
+    x += it.txt.length * sz * 0.52 + sz * 1.5;
+  }
+  return `<g direction="ltr">${out}</g>`;
+}
 /** صفوف الباركود (0/1) لأي رابط، بتصحيح أخطاء عالي عشان الشعار في الوسط ما يأثر. */
 function qrRows(text) {
   const q = qrcode(0, "H"); q.addData(text); q.make();
@@ -110,6 +129,7 @@ function renderSvg(fmtId, logoHref, extraDefs = "") {
     let y = Math.max(W * .1, (region - total) / 2); for (const [h, dr] of B) { parts.push(dr(y)); y += h; }
   }
   const u = Math.min(W, H), latin = foot.includes("TALLA");
+  if (d.contact !== false) parts.push(W > H ? contactRow(W * .66, H * .86, W * .5, H * .03, t.muted) : contactRow(W / 2, H - u * .16, W * .6, u * .028, t.muted));
   parts.push(textBlock(foot, W / 2, H - u * .11, W * .8, u * .024, latin ? "Playfair Display" : "IBM Plex Sans Arabic", t.muted, { maxLines: 1, spacing: latin ? u * .004 : 0 }).svg);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">${extraDefs}<defs><radialGradient id="bg-${fmtId}" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="${t.bg2}"/><stop offset="1" stop-color="${t.bg}"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#bg-${fmtId})"/>${ornaments(t, W, H)}${parts.join("")}</svg>`;
 }

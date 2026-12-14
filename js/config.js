@@ -5,5 +5,5 @@
 window.TALLA_CONFIG = {
   CLIENT_ID: "",
   API_KEY: "",
-  VERSION: "1.0 · Pilot",
+  VERSION: "1.1 · Pilot",
 };

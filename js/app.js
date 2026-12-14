@@ -8,7 +8,13 @@ const I = window.TallaIcons, B = window.TallaBackend, AU = window.TallaAuth, F =
 const C = window.TALLA_CONFIG || {};
 const L = () => tallaLang.current;
 const root = $("app");
-const DESIGN0 = { template: "talla", title: "", subtitle: "", phrase: "find", customAr: "", customEn: "", languages: "both", logoPlate: false };
+const DESIGN0 = { template: "talla", title: "", subtitle: "", phrase: "find", customAr: "", customEn: "", languages: "both", logoPlate: false, contact: true };
+const TRIAL_DAYS = 7, DAY = 864e5;
+const onTrial = () => !profile.plan || profile.plan === "trial";
+const trialLeft = () => Math.max(0, TRIAL_DAYS - Math.floor((Date.now() - (profile.trialStart || Date.now())) / DAY));
+const trialOver = () => onTrial() && trialLeft() <= 0;
+/* the studio's contact details: [key, input kind, placeholder]; the first three show up front */
+const CONTACT = [["phone", "tel", "c_phonePh"], ["instagram", "handle", "c_handlePh"], ["snapchat", "handle", "c_handlePh"], ["whatsapp", "tel", "c_phonePh"], ["tiktok", "handle", "c_handlePh"], ["x", "handle", "c_handlePh"], ["website", "url", "c_websitePh"], ["email", "email", "c_emailPh"], ["address", "text", "c_addressPh"]];
 const PLANS = [
   { id: "event", price: "49.99", per: "p_eventPer", name: "p_event", sub: "p_eventSub" },
   { id: "month", price: "99.99", per: "p_monthPer", name: "p_month", sub: "p_monthSub", hot: "p_popular" },
@@ -19,6 +25,27 @@ let ART = { ar: "", en: "", lock: "" };
 let S = null, profile = null, events = null, ev = null, photos = null, tabName = "overview", fmt = "poster";
 
 /* ───────── small UI helpers ───────── */
+function contactRow([k, kind, ph], c) {
+  const im = { tel: "tel", url: "url", email: "email" }[kind] || "text";
+  return `<label class="cf"><span class="cfi">${I["c_" + k]}</span><span class="grow"><span class="cfl">${esc(t("c_" + k))}</span><input class="input" data-c="${k}" type="${kind === "email" ? "email" : kind === "tel" ? "tel" : "text"}" inputmode="${im}" dir="${k === "address" ? "auto" : "ltr"}" maxlength="${k === "address" ? 120 : 80}" placeholder="${esc(t(ph))}" value="${esc((c || {})[k] || "")}" autocomplete="off" autocapitalize="off" spellcheck="false"></span></label>`;
+}
+function contactFields(c) {
+  c = c || {};
+  const more = CONTACT.slice(3), open = more.some(([k]) => c[k]);
+  return `<div class="cfs">${CONTACT.slice(0, 3).map((f) => contactRow(f, c)).join("")}</div>
+    <details class="cmore"${open ? " open" : ""}><summary>${esc(t("c_more"))}${I.chev}</summary><div class="cfs">${more.map((f) => contactRow(f, c)).join("")}</div></details>`;
+}
+function readContact(box) { const c = {}; box.querySelectorAll("[data-c]").forEach((i) => { const v = i.value.trim(); if (v) c[i.dataset.c] = v; }); return c; }
+/* copy the studio's name and contact details onto every event card, so posters and guest pages show the latest */
+async function pushStudio() {
+  let list = events;
+  if (!list) { try { list = events = await S.events(); } catch { return; } }
+  let n = 0;
+  for (const e of list) {
+    try { const u = await S.update(e, { contact: profile.contact || {}, studio: profile.studio || "" }); Object.assign(e, u); if (ev && ev.id === e.id) Object.assign(ev, u); n++; } catch {}
+  }
+  if (n) toast(t("c_pushed"));
+}
 function wm(cls = "") { return `<span class="wm ${cls}">${L() === "en" ? ART.en : ART.ar}</span>`; }
 function view(html) { closeSheet(); root.innerHTML = `<div class="screen">${html}</div>`; scrollTo(0, 0); }
 let toastT = null;
@@ -173,6 +200,7 @@ async function enter() {
   }
   if (profile.lang && profile.lang !== L() && !store.get("talla:lang")) tallaLang.set(profile.lang);
   if (!profile.onboarded) return setupScreen();
+  if (!profile.trialStart) S.saveProfile({ trialStart: profile.created || Date.now() }).then((p) => { profile = p; }).catch(() => {});
   queueBoot();
   route();
 }
@@ -180,15 +208,15 @@ function setupScreen() {
   let logo = profile.logo || "";
   const acct = AU.account;
   view(`<div class="topbar">${wm()}</div>
-    <div class="ev-head"><h1 class="disp">${esc(t("o_title"))}</h1><p class="sub">${esc(t("o_lead"))}</p></div>
+    <div class="ev-head"><span class="step">${esc(t("o_step", { n: 1 }))}</span><h1 class="disp">${esc(t("o_title"))}</h1><p class="sub">${esc(t("o_lead"))}</p></div>
     <div class="card">
-      <label class="field"><span>${esc(t("o_name"))}</span><input class="input" id="oName" maxlength="60" placeholder="${esc(t("o_namePh"))}" value="${esc(profile.studio || (acct && acct.name) || "")}"></label>
+      <label class="field" style="margin-top:0"><span>${esc(t("o_name"))}</span><input class="input" id="oName" maxlength="60" placeholder="${esc(t("o_namePh"))}" value="${esc(profile.studio || (acct && acct.name) || "")}"></label>
       <div class="field"><span>${esc(t("o_logo"))}</span>
         <div class="logo-pick"><button class="logo-box" id="oLogoBox" type="button"></button>
           <div class="col" style="gap:6px"><button class="btn btn-line btn-sm" id="oLogo" type="button"></button><button class="textbtn hidden" id="oLogoX" type="button">${esc(t("o_logoRemove"))}</button></div></div></div>
     </div>
     <div id="oErr"></div>
-    <button class="btn btn-gold btn-lg btn-block mt24" id="oGo">${esc(t("o_go"))}</button>`);
+    <button class="btn btn-gold btn-lg btn-block mt24" id="oGo">${esc(t("next"))}</button>`);
   const paint = () => {
     $("oLogoBox").className = "logo-box" + (logo ? " has" : "");
     $("oLogoBox").innerHTML = logo ? `<img src="${esc(logo)}" alt="">` : I.image;
@@ -201,10 +229,28 @@ function setupScreen() {
   $("oGo").onclick = async () => {
     const name = $("oName").value.trim(); if (!name) return $("oName").focus();
     $("oGo").disabled = true;
-    try { profile = await S.saveProfile({ studio: name, logo, lang: L(), onboarded: true, plan: profile.plan || "trial" }); location.hash = "#/"; route(); }
+    try { profile = await S.saveProfile({ studio: name, logo, lang: L() }); return setupContact(); }
     catch (e) { $("oErr").innerHTML = errBox(e); if (authLost(e)) backScreen(); }
     finally { const b = $("oGo"); if (b) b.disabled = false; }
   };
+}
+function setupContact() {
+  view(`<div class="topbar"><button class="iconbtn" id="bk" aria-label="${esc(t("back"))}">${I.back}</button>${wm()}<span style="width:40px"></span></div>
+    <div class="ev-head"><span class="step">${esc(t("o_step", { n: 2 }))}</span><h1 class="disp">${esc(t("c_title"))}</h1><p class="sub">${esc(t("c_lead"))}</p></div>
+    <div class="card" id="oC">${contactFields(profile.contact)}</div>
+    <div id="oErr"></div>
+    <button class="btn btn-gold btn-lg btn-block mt24" id="oGo">${esc(t("o_go"))}</button>
+    <button class="btn btn-glass btn-block mt8" id="oSkip">${esc(t("skip"))}</button>`);
+  $("bk").onclick = setupScreen;
+  const finish = async (withContact) => {
+    $("oGo").disabled = $("oSkip").disabled = true;
+    const patch = { onboarded: true, plan: profile.plan || "trial", trialStart: profile.trialStart || Date.now() };
+    if (withContact) patch.contact = readContact($("oC"));
+    try { profile = await S.saveProfile(patch); toast(t("tr_started")); location.hash = "#/"; route(); }
+    catch (e) { $("oErr").innerHTML = errBox(e); if (authLost(e)) backScreen(); $("oGo").disabled = $("oSkip").disabled = false; }
+  };
+  $("oGo").onclick = () => finish(true);
+  $("oSkip").onclick = () => finish(false);
 }
 
 /* ───────── routing ───────── */
@@ -228,6 +274,7 @@ function bindTop() { const b = $("meBtn"); if (b) b.onclick = () => { location.h
 async function homeScreen() {
   view(`${topbar()}
     <div class="hello"><h1 class="disp">${esc(profile.studio ? t("h_hi", { n: profile.studio }) : t("h_hiPlain"))}</h1><p>${esc(t("h_sub"))}</p></div>
+    ${onTrial() ? `<a class="trialbar${trialOver() ? " over" : ""}" href="#/plans"><span class="ti">${I.sparkle}</span><span class="grow">${esc(t("tr_left", trialLeft()))}</span><span class="end">${esc(t("tr_cta"))}${I.chev}</span></a>` : ""}
     ${uploadBanner()}
     <button class="btn btn-gold btn-lg btn-block newbtn" id="newEv">${I.plus}<span>${esc(t("h_new"))}</span></button>
     <div id="evs">${events ? "" : `<div class="loading"><span class="spin lg"></span></div>`}</div>
@@ -241,7 +288,7 @@ async function homeScreen() {
 function paintEvents() {
   const box = $("evs"); if (!box) return;
   if (!events.length) {
-    box.innerHTML = `<div class="empty"><div class="art">${I.arch}</div><h3 class="disp">${esc(t("h_empty"))}</h3><p>${esc(t("h_emptySub"))}</p><span class="free-badge">${I.sparkle.replace("<svg", '<svg width="14" height="14"')}${esc(t("h_free"))}</span></div>`;
+    box.innerHTML = `<div class="empty"><div class="art">${I.arch}</div><h3 class="disp">${esc(t("h_empty"))}</h3><p>${esc(t("h_emptySub"))}</p>${onTrial() && !trialOver() ? `<span class="free-badge">${I.sparkle.replace("<svg", '<svg width="14" height="14"')}${esc(t("h_free"))}</span>` : ""}</div>`;
     return;
   }
   box.innerHTML = `<div class="events">${events.map((e, i) => `<button class="evc" data-id="${esc(e.id)}" style="animation-delay:${i * 0.05}s">
@@ -252,9 +299,8 @@ function paintEvents() {
   box.querySelectorAll(".evc").forEach((b) => b.onclick = () => { location.hash = "#/e/" + b.dataset.id; });
 }
 function newEventSheet() {
-  const first = !events || !events.length;
-  const trial = !profile.plan || profile.plan === "trial";
-  if (!first && trial && !profile.planSeen) return plansSheet(() => newEventSheet());
+  if (trialOver()) return plansSheet(() => { if (!trialOver()) newEventSheet(); });
+  const first = onTrial();
   const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
   const sh = sheet(`<h2 class="disp">${esc(t("n_title"))}</h2>
     ${first ? `<div class="msg info mt12">${esc(t("n_free"))}</div>` : ""}
@@ -268,7 +314,7 @@ function newEventSheet() {
     const name = sh.querySelector("#nName").value.trim(); if (!name) return sh.querySelector("#nName").focus();
     const btn = sh.querySelector("#nGo"); btn.disabled = true; btn.innerHTML = `<span class="spin"></span>`;
     try {
-      const e = await S.create({ name, date: sh.querySelector("#nDate").value, sub: sh.querySelector("#nPlace").value.trim(), studio: profile.studio || "", logo: profile.logo || "" });
+      const e = await S.create({ name, date: sh.querySelector("#nDate").value, sub: sh.querySelector("#nPlace").value.trim(), studio: profile.studio || "", logo: profile.logo || "", contact: profile.contact || {} });
       e.photos = 0; e.faces = 0; events = [e, ...(events || [])];
       closeSheet(); location.hash = "#/e/" + e.id;
     } catch (er) {
@@ -281,7 +327,8 @@ function newEventSheet() {
 /* ───────── plans ───────── */
 function plansHtml(gate) {
   const cur = profile.plan || "trial";
-  return `<p class="muted mt8">${esc(t("p_lead"))}</p>
+  return `${gate && trialOver() ? `<p class="muted mt8">${esc(t("tr_endSub"))}</p>` : `<p class="muted mt8">${esc(t("p_lead"))}</p>`}
+    ${onTrial() ? `<div class="trialbar static mt16${trialOver() ? " over" : ""}"><span class="ti">${I.sparkle}</span><span class="grow">${esc(t("tr_left", trialLeft()))}</span></div>` : ""}
     <div class="msg info mt16">${esc(t("p_pilot"))}</div>
     <div class="plans">${PLANS.map((p) => `<div class="plan${p.hot === "p_popular" ? " hot" : ""}">
       ${p.hot ? `<span class="ribbon">${esc(t(p.hot))}</span>` : ""}
@@ -291,19 +338,18 @@ function plansHtml(gate) {
       <button class="btn ${cur === p.id ? "btn-glass" : p.hot === "p_popular" ? "btn-gold" : "btn-line"} btn-block" data-plan="${p.id}"${cur === p.id ? " disabled" : ""}>${esc(cur === p.id ? t("p_current") : t("p_choose"))}</button>
     </div>`).join("")}</div>
     <ul class="perks">${["p_f1", "p_f2", "p_f3", "p_f4"].map((k) => `<li>${esc(t(k))}</li>`).join("")}</ul>
-    ${gate ? `<button class="btn btn-glass btn-block mt24" id="pCont">${esc(t("p_continue"))}</button>` : ""}`;
+    ${gate ? `<button class="btn btn-glass btn-block mt24" id="pCont">${esc(t("cancel"))}</button>` : ""}`;
 }
 async function choosePlan(id) {
-  try { profile = await S.saveProfile({ plan: id }); } catch (e) { toast(errText(e)); return false; }
+  try { profile = await S.saveProfile({ plan: id, planAt: Date.now() }); } catch (e) { toast(errText(e)); return false; }
   const p = PLANS.find((x) => x.id === id);
   toast(t("p_chosen", { p: t(p.name) }));
   return true;
 }
 function plansSheet(then) {
-  const sh = sheet(`<h2 class="disp">${esc(t("p_title"))}</h2>${plansHtml(true)}`);
-  const go = () => { profile.planSeen = true; closeSheet(); then && then(); };
-  sh.querySelectorAll("[data-plan]").forEach((b) => b.onclick = async () => { b.disabled = true; if (await choosePlan(b.dataset.plan)) go(); else b.disabled = false; });
-  sh.querySelector("#pCont").onclick = go;
+  const sh = sheet(`<h2 class="disp">${esc(t(trialOver() ? "tr_endTitle" : "p_title"))}</h2>${plansHtml(true)}`);
+  sh.querySelectorAll("[data-plan]").forEach((b) => b.onclick = async () => { b.disabled = true; if (await choosePlan(b.dataset.plan)) { closeSheet(); then && then(); } else b.disabled = false; });
+  sh.querySelector("#pCont").onclick = closeSheet;
 }
 function plansScreen() {
   view(`${topbar(`<button class="iconbtn" id="bk" aria-label="${esc(t("back"))}">${I.back}</button>`)}
@@ -315,7 +361,7 @@ function plansScreen() {
 /* ───────── account & settings ───────── */
 function meScreen() {
   const a = AU.account || {};
-  const plan = profile.plan && profile.plan !== "trial" ? t(PLANS.find((p) => p.id === profile.plan).name) : t("p_trial");
+  const plan = onTrial() ? t("tr_left", trialLeft()).replace(/^[^:]*:\s*/, "") : t(PLANS.find((p) => p.id === profile.plan).name);
   const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   view(`${topbar(`<button class="iconbtn" id="bk" aria-label="${esc(t("back"))}">${I.back}</button>`)}
     <div class="ev-head"><h1 class="disp">${esc(t("me_title"))}</h1></div>
@@ -323,10 +369,18 @@ function meScreen() {
       <label class="field" style="margin-top:0"><span>${esc(t("o_name"))}</span><input class="input" id="mName" maxlength="60" value="${esc(profile.studio || "")}"></label>
       <div class="field"><span>${esc(t("o_logo"))}</span><div class="logo-pick"><button class="logo-box" id="mLogoBox" type="button"></button>
         <div class="col" style="gap:6px"><button class="btn btn-line btn-sm" id="mLogo" type="button"></button><button class="textbtn" id="mLogoX" type="button">${esc(t("o_logoRemove"))}</button></div></div></div>
-      <button class="btn btn-gold btn-block mt16" id="mSave">${esc(t("save"))}</button></div></div>
+    </div></div>
+    <div class="sect"><div class="label">${esc(t("c_section"))}</div><div class="card" id="mC"><p class="hint" style="margin:0 0 4px">${esc(t("c_lead"))}</p>${contactFields(profile.contact)}</div>
+      <button class="btn btn-gold btn-block mt16" id="mSave">${esc(t("save"))}</button></div>
+    <div class="sect"><div class="label">${esc(t("st_title"))}</div><div class="list">
+      ${B.demo ? `<div class="li"><span class="lic">${I.phone}</span><span class="grow"><span class="t">${esc(t("st_device"))}</span><span class="s">${esc(t("st_deviceSub"))}</span></span><span class="end">${I.check}</span></div>`
+        : `<div class="li"><span class="lic">${I.drive}</span><span class="grow"><span class="t">${esc(t("st_drive"))}</span><span class="s">${esc(a.email || "")}</span></span><span class="end on">${I.check}</span></div>
+      <a class="li" id="mDrive" target="_blank" rel="noopener"><span class="lic">${I.folder}</span><span class="grow"><span class="t" id="mFolder">${esc(t("st_folder"))}</span><span class="s">${esc(t("me_driveSub"))}</span></span><span class="end">${I.open}</span></a>
+      <button class="li" id="mRen"><span class="lic">${I.gear}</span><span class="grow"><span class="t">${esc(t("st_rename"))}</span></span><span class="end">${I.chev}</span></button>`}
+      ${["st_icloud", "st_onedrive", "st_dropbox"].map((k) => `<div class="li soon"><span class="lic">${I.cloud}</span><span class="grow"><span class="t">${esc(t(k))}</span></span><span class="end"><span class="pill">${esc(t("st_soon"))}</span></span></div>`).join("")}
+    </div><p class="hint mt8">${esc(t("st_note"))}</p></div>
     <div class="sect"><div class="label">${esc(t("me_account"))}</div><div class="list">
       <div class="li"><span class="lic">${B.demo ? I.phone : I.user}</span><span class="grow"><span class="t">${esc(B.demo ? t("me_demo") : t("me_google"))}</span><span class="s">${esc(B.demo ? t("demo_note") : a.email || "")}</span></span></div>
-      ${B.demo ? "" : `<a class="li" id="mDrive" target="_blank" rel="noopener"><span class="lic">${I.drive}</span><span class="grow"><span class="t">${esc(t("me_drive"))}</span><span class="s">${esc(t("me_driveSub"))}</span></span><span class="end">${I.open}</span></a>`}
       <a class="li" href="#/plans"><span class="lic">${I.crown}</span><span class="grow"><span class="t">${esc(t("me_plan"))}</span></span><span class="end">${esc(plan)}${I.chev}</span></a>
     </div></div>
     <div class="sect"><div class="label">${esc(t("me_app"))}</div><div class="list">
@@ -349,11 +403,27 @@ function meScreen() {
   $("mLogoX").onclick = () => { logo = ""; paint(); };
   $("mSave").onclick = async () => {
     $("mSave").disabled = true;
-    try { profile = await S.saveProfile({ studio: $("mName").value.trim(), logo }); toast(t("saved")); }
-    catch (e) { toast(errText(e)); }
-    $("mSave").disabled = false;
+    const before = JSON.stringify([profile.studio || "", profile.contact || {}]);
+    try {
+      profile = await S.saveProfile({ studio: $("mName").value.trim(), logo, contact: readContact($("mC")) });
+      toast(t("saved"));
+      if (JSON.stringify([profile.studio || "", profile.contact || {}]) !== before) pushStudio();
+    } catch (e) { toast(errText(e)); }
+    const b = $("mSave"); if (b) b.disabled = false;
   };
-  if ($("mDrive")) S.rootUrl().then((u) => { if ($("mDrive")) $("mDrive").href = u; }).catch(() => {});
+  if ($("mDrive")) {
+    S.rootUrl().then((u) => { if ($("mDrive")) $("mDrive").href = u; }).catch(() => {});
+    S.rootName().then((n) => { if ($("mFolder") && n) $("mFolder").textContent = n; }).catch(() => {});
+    $("mRen").onclick = () => {
+      const sh = sheet(`<h2 class="disp">${esc(t("st_rename"))}</h2><label class="field"><span>${esc(t("st_renamePh"))}</span><input class="input" id="rnI" maxlength="60" value="${esc($("mFolder").textContent)}"></label><button class="btn btn-gold btn-lg btn-block mt20" id="rnGo">${esc(t("save"))}</button>`);
+      sh.querySelector("#rnGo").onclick = async () => {
+        const v = sh.querySelector("#rnI").value.trim(); if (!v) return;
+        sh.querySelector("#rnGo").disabled = true;
+        try { const n = await S.renameRoot(v); closeSheet(); if ($("mFolder")) $("mFolder").textContent = n; toast(t("st_renamed")); }
+        catch (e) { toast(errText(e)); sh.querySelector("#rnGo").disabled = false; }
+      };
+    };
+  }
   $("mLang").onclick = async () => { tallaLang.toggle(); S.saveProfile({ lang: L() }).catch(() => {}); meScreen(); };
   $("mOut").onclick = async () => {
     if (!(await ask(t(B.demo ? "me_demoOutConfirm" : "me_outConfirm"), t(B.demo ? "me_demoOut" : "me_out"), true))) return;
@@ -396,7 +466,7 @@ function tab(n) {
   ({ overview: tabOverview, photos: tabPhotos, qr: tabQr, settings: tabSettings })[n]();
 }
 const design = () => ({ ...DESIGN0, title: ev.name, subtitle: [fmtDate(ev.date), ev.sub].filter(Boolean).join(" · "), ...(ev.design || {}) });
-function posterSetup() { PO.set({ qr: PO.qrRows(B.guestLink(ev)), design: design(), code: ev.code || "", brand: ev.brand !== false, studio: ev.studio || "" }); }
+function posterSetup() { PO.set({ qr: PO.qrRows(B.guestLink(ev)), design: design(), code: ev.code || "", brand: ev.brand !== false, studio: ev.studio || "", contact: ev.contact || {} }); }
 
 function tabOverview() {
   posterSetup();
@@ -507,6 +577,7 @@ function tabQr() {
         <label class="field"><span>${esc(t("d_customEn"))}</span><input class="input" id="dCe" maxlength="80" value="${esc(d.customEn)}" dir="ltr"></label></div>
       <div class="field"><span>${esc(t("d_languages"))}</span><div class="chips" id="dL">${[["both", "d_both"], ["ar", "d_ar"], ["en", "d_en"]].map(([v, k]) => `<button class="chip${d.languages === v ? " on" : ""}" data-v="${v}">${esc(t(k))}</button>`).join("")}</div></div>
       ${ev.logo ? `<div class="li" style="padding:14px 0 0;border:0;min-height:0"><span class="grow">${esc(t("d_logoPlate"))}</span>${swHtml("dPl", d.logoPlate)}</div>` : ""}
+      <div class="li" style="padding:14px 0 0;border:0;min-height:0"><span class="grow"><span class="t">${esc(t("c_showDesign"))}</span><span class="s">${esc(Object.keys(ev.contact || {}).length ? t("c_showDesignSub") : t("c_lead"))}</span></span>${swHtml("dCt", d.contact !== false)}</div>
     </div>`;
   renderPreview();
   $("fmts").querySelectorAll("button").forEach((b) => b.onclick = () => { fmt = b.dataset.id; $("fmts").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); $("dlSt").textContent = PO.FORMATS[fmt].name[L()]; renderPreview(); });
@@ -515,6 +586,7 @@ function tabQr() {
   $("dP").onchange = () => { $("dC").classList.toggle("hidden", $("dP").value !== "custom"); saveDesign({ phrase: $("dP").value }); };
   $("dL").querySelectorAll("button").forEach((b) => b.onclick = () => { $("dL").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); saveDesign({ languages: b.dataset.v }); });
   if ($("dPl")) $("dPl").onchange = () => saveDesign({ logoPlate: $("dPl").checked });
+  $("dCt").onchange = () => saveDesign({ contact: $("dCt").checked });
   $("dl").onclick = async () => {
     const b = $("dl"); b.disabled = true; $("dlSt").textContent = t("d_rendering");
     try {

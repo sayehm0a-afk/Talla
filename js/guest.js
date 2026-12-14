@@ -59,6 +59,7 @@ root.innerHTML = `
       </div>
     </section>
     <div class="center mt24"><button class="textbtn hidden" id="forget"></button></div>
+    <section class="studio-card hidden" id="stCard"><span class="st-by" id="stBy"></span><img class="st-logo hidden" id="stLogo" alt=""><h3 class="disp" id="stName"></h3><div class="st-links" id="stLinks"></div><a class="st-addr hidden" id="stAddr" target="_blank" rel="noopener"></a></section>
     <footer class="g-foot hidden" id="tallaFoot"><span id="byL"></span><span class="wm" id="wmFoot"></span></footer>
   </main>
   <div class="savebar hidden" id="saveBar"><div class="inner"><button class="btn btn-gold btn-lg btn-block" id="saveAll"></button><p class="hint" id="saveHint"></p></div></div>
@@ -146,6 +147,32 @@ function header() {
   $("gBy").textContent = ev.studio ? t("g_photographedBy", { name: ev.studio }) : "";
   $("gLogo").classList.toggle("hidden", !ev.logo); if (ev.logo) $("gLogo").src = ev.logo;
   $("tallaFoot").classList.toggle("hidden", ev.brand === false);
+  studioCard();
+}
+/* the photographer's card: name, logo and one tap to their accounts */
+const intl = (n) => { n = String(n || "").replace(/[^0-9+]/g, ""); if (n.startsWith("+")) return n.slice(1); if (n.startsWith("00")) return n.slice(2); if (/^05\d{8}$/.test(n)) return "966" + n.slice(1); return n; };
+const LINKS = {
+  instagram: (v) => "https://instagram.com/" + encodeURIComponent(v),
+  snapchat: (v) => "https://www.snapchat.com/add/" + encodeURIComponent(v),
+  tiktok: (v) => "https://www.tiktok.com/@" + encodeURIComponent(v),
+  x: (v) => "https://x.com/" + encodeURIComponent(v),
+  whatsapp: (v) => "https://wa.me/" + intl(v),
+  phone: (v) => "tel:" + String(v).replace(/[^0-9+]/g, ""),
+  email: (v) => "mailto:" + encodeURIComponent(v).replace(/%40/g, "@"),
+  website: (v) => "https://" + String(v).replace(/^https?:\/\//i, ""),
+};
+function studioCard() {
+  const c = (ev && ev.design && ev.design.contact === false) ? {} : (ev && ev.contact) || {};
+  const keys = Object.keys(LINKS).filter((k) => c[k]);
+  const show = !!(ev && (ev.studio || keys.length || c.address));
+  $("stCard").classList.toggle("hidden", !show);
+  if (!show) return;
+  $("stBy").textContent = t("g_contactBy");
+  $("stName").textContent = ev.studio || "";
+  $("stLogo").classList.toggle("hidden", !ev.logo); if (ev.logo) $("stLogo").src = ev.logo;
+  $("stLinks").innerHTML = keys.map((k) => `<a class="st-l" href="${esc(LINKS[k](c[k]))}" target="_blank" rel="noopener" aria-label="${esc(t("c_" + k))}" title="${esc(t("c_" + k))}">${I["c_" + k]}</a>`).join("");
+  $("stAddr").classList.toggle("hidden", !c.address);
+  if (c.address) { $("stAddr").innerHTML = `${I.c_address}<span>${esc(c.address)}</span>`; $("stAddr").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(c.address); }
 }
 $("langBtn").onclick = () => { tallaLang.toggle(); texts(); };
 

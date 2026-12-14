@@ -68,6 +68,7 @@
   MockDrive.prototype.write = async function (id, body) { await this._ready(); var f = this._get(id); f.body = body; f.at = Date.now(); await this._save(f); };
   MockDrive.prototype.setApp = async function (id, app) { await this._ready(); var f = this._get(id); f.app = Object.assign({}, f.app, app); await this._save(f); };
   MockDrive.prototype.rename = async function (id, name) { await this._ready(); var f = this._get(id); f.name = name; await this._save(f); };
+  MockDrive.prototype.name = async function (id) { await this._ready(); return this._get(id).name; };
   MockDrive.prototype.share = async function (id) { await this._ready(); var f = this._get(id); f.shared = true; await this._save(f); };
   MockDrive.prototype.trash = async function (id) { await this._ready(); var f = this._get(id); f.trashed = true; await this._save(f); };
   MockDrive.prototype.read = async function (id, as) {

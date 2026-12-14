@@ -1,7 +1,19 @@
 /* طلّة — line icons (24px grid, 1.8 stroke) */
 window.TallaIcons = (function () {
   var s = function (d, extra) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (extra || "") + ">" + d + "</svg>"; };
-  return {
+  /* contact glyphs: path data only, so the QR poster can draw the same marks */
+  var G = {
+    instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/>',
+    snapchat: '<path d="M12 3.5c-3 0-5 2.2-5 5v2.3l-1.8.6c-.4.2-.4.7 0 .9l1.6.7c-.5 1.6-1.6 2.9-3.3 3.6.6.8 1.7 1 2.6 1.1l.4 1.3 1.7-.2c.9.6 2 1.5 3.8 1.5s2.9-.9 3.8-1.5l1.7.2.4-1.3c.9-.1 2-.3 2.6-1.1-1.7-.7-2.8-2-3.3-3.6l1.6-.7c.4-.2.4-.7 0-.9l-1.8-.6V8.5c0-2.8-2-5-5-5z"/>',
+    tiktok: '<path d="M14 3.5v11.3a3.7 3.7 0 11-3.7-3.7"/><path d="M14 3.5c.4 2.6 2.2 4.3 5 4.5"/>',
+    x: '<path d="M4 4l16 16M20 4L4 20"/>',
+    whatsapp: '<path d="M4.5 19.5l1.1-3.6A8 8 0 1112 20a8 8 0 01-3.9-1z"/><path d="M9 9.2c0 2.8 2.4 5.5 5.5 5.6l1-1.2-1.7-1-1 .7c-.9-.4-1.7-1.2-2.1-2.1l.7-1-1-1.7z"/>',
+    phone: '<path d="M5 4h3.5l1.7 4.3-2.2 1.4a11 11 0 006.3 6.3l1.4-2.2L20 15.5V19a1.5 1.5 0 01-1.6 1.5A16.5 16.5 0 013.5 5.6 1.5 1.5 0 015 4z"/>',
+    website: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5a13 13 0 010 17M12 3.5a13 13 0 000 17"/>',
+    email: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/>',
+    address: '<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0113 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>',
+  };
+  var out = {
     plus: s('<path d="M12 5v14M5 12h14"/>'),
     back: s('<path d="M15 18l-6-6 6-6"/>', ' class="flip"'),
     chev: s('<path d="M9 18l6-6-6-6"/>', ' class="chev flip"'),
@@ -33,5 +45,10 @@ window.TallaIcons = (function () {
     rule: '<svg viewBox="0 0 132 16" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M2 8h48M82 8h48"/><path d="M58 13V8a8 8 0 0116 0v5" stroke-width="1.6"/><circle cx="66" cy="8.5" r="1.6" fill="currentColor" stroke="none"/></svg>',
     google: '<svg class="gmark" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.2l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 7l7.4 5.7c4.3-4 6.9-9.9 6.9-17.2z"/><path fill="#FBBC05" d="M10.6 28.6A14.6 14.6 0 019.5 24c0-1.6.3-3.2.8-4.6l-7.9-6.2A24 24 0 000 24c0 3.9.9 7.5 2.7 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>',
     apple: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.4.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1zM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg>',
-  };
+    };
+  Object.keys(G).forEach(function (k) { out["c_" + k] = s(G[k]); });
+  out.folder = s('<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>');
+  out.cloud = s('<path d="M7 18a4.5 4.5 0 01-.6-9 6 6 0 0111.4 1.5A3.8 3.8 0 0117.5 18z"/>');
+  out.glyph = G;
+  return out;
 })();

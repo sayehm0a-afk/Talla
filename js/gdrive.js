@@ -78,6 +78,10 @@
   GDrive.prototype.rename = async function (id, name) {
     await this._r(API + "/" + id + "?fields=id", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name }) });
   };
+  GDrive.prototype.name = async function (id) {
+    var r = await this._r(API + "/" + id + "?fields=name");
+    return (await r.json()).name || "";
+  };
   GDrive.prototype.share = async function (id) {
     await this._r(API + "/" + id + "/permissions?fields=id", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type: "anyone", role: "reader", allowFileDiscovery: false }) });
   };

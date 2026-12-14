@@ -62,11 +62,25 @@
   }
   function counts(rows) { return { photos: rows.length, faces: rows.reduce(function (s, r) { return s + (r.m ? r.m.length : 0); }, 0) }; }
 
-  var PUBLIC_KEYS = ["name", "sub", "date", "studio", "closed", "group", "brand", "design", "logo", "created"];
+  var PUBLIC_KEYS = ["name", "sub", "date", "studio", "closed", "group", "brand", "design", "logo", "contact", "created"];
+  /* the studio's own contact details, shown to guests on the poster and the photo page */
+  var CONTACT_KEYS = ["phone", "whatsapp", "email", "website", "address", "instagram", "snapchat", "tiktok", "x"];
+  function cleanContact(x) {
+    var c = {};
+    CONTACT_KEYS.forEach(function (k) {
+      if (!x || !(k in x)) return;
+      var v = str(x[k], k === "address" ? 120 : 80).trim();
+      if (["instagram", "snapchat", "tiktok", "x"].indexOf(k) >= 0) v = v.replace(/^https?:\/\/[^/]+\//i, "").replace(/^@+/, "").replace(/[/?#].*$/, "").replace(/[^A-Za-z0-9._-]/g, "").slice(0, 40);
+      if (k === "phone" || k === "whatsapp") v = v.replace(/[^0-9+]/g, "").slice(0, 16);
+      if (k === "website") v = v.replace(/^https?:\/\//i, "").replace(/\s/g, "").slice(0, 80);
+      if (v) c[k] = v;
+    });
+    return c;
+  }
   var DESIGN_KEYS = ["template", "title", "subtitle", "phrase", "customAr", "customEn", "languages"];
   function cleanDesign(x) {
     var d = {}; DESIGN_KEYS.forEach(function (k) { if (x && k in x) d[k] = str(x[k], 120); });
-    d.logoPlate = !!(x && x.logoPlate); return d;
+    d.logoPlate = !!(x && x.logoPlate); d.contact = !(x && x.contact === false); return d;
   }
   function cleanLogo(lg) {
     lg = String(lg || "");
@@ -119,11 +133,16 @@
       if ("plan" in patch) p.plan = str(patch.plan, 20);
       if ("codes" in patch) p.codes = patch.codes;
       if ("onboarded" in patch) p.onboarded = !!patch.onboarded;
+      if ("contact" in patch) p.contact = cleanContact(patch.contact);
+      if ("trialStart" in patch) p.trialStart = Number(patch.trialStart) || Date.now();
+      if ("planAt" in patch) p.planAt = Number(patch.planAt) || 0;
       p.v = V; p.updated = Date.now();
       await self.d.write(await self._profileFile(), JSON.stringify(p), "application/json");
       return p;
     });
   };
+  Studio.prototype.rootName = async function () { var r = await this.root(); return this.d.name ? this.d.name(r) : ""; };
+  Studio.prototype.renameRoot = async function (name) { name = str(name, 60).trim(); if (!name) fail("bad_input"); if (this.d.rename) await this.d.rename(await this.root(), name); return name; };
   Studio.prototype.rootUrl = async function () { return this.d.folderUrl ? this.d.folderUrl(await this.root()) : ""; };
 
   /* ── events ── */
@@ -172,7 +191,7 @@
     var folder = await this.d.mkdir(name, r, { talla: "event" });
     await this.d.share(folder);
     var card = { v: V, name: name, sub: str(x.sub, LIM.sub), date: str(x.date, LIM.date), studio: str(x.studio, LIM.studio), closed: false, group: true, brand: true,
-      design: {}, logo: cleanLogo(x.logo || ""), created: Date.now(), code: null, shards: [] };
+      design: {}, logo: cleanLogo(x.logo || ""), contact: cleanContact(x.contact || {}), created: Date.now(), code: null, shards: [] };
     var pub = await this.d.create("event.json", folder, "application/json", JSON.stringify(card), { talla: "card" });
     await this.d.setApp(folder, { talla: "event", pub: pub });
     return this._event({ id: folder, appProperties: { pub: pub } }, card, {}, []);
@@ -200,6 +219,7 @@
       ["closed", "group", "brand"].forEach(function (k) { if (k in x) c[k] = !!x[k]; });
       if ("design" in x) c.design = cleanDesign(x.design);
       if ("logo" in x) c.logo = cleanLogo(x.logo);
+      if ("contact" in x) c.contact = cleanContact(x.contact);
       if ("code" in x) c.code = codeHash;
     });
     if ("name" in x && self.d.rename) await self.d.rename(ev.id, card.name).catch(function () {});
@@ -285,7 +305,7 @@
     if (!card || !card.name) fail("no_event");
     this.card = card;
     return { name: card.name, sub: card.sub || "", date: card.date || "", studio: card.studio || "", closed: !!card.closed, group: card.group !== false,
-      brand: card.brand !== false, design: card.design || {}, logo: card.logo || "", needCode: !!(card.code && card.code.h) };
+      brand: card.brand !== false, design: card.design || {}, logo: card.logo || "", contact: cleanContact(card.contact || {}), needCode: !!(card.code && card.code.h) };
   };
   Guest.prototype.checkCode = async function (code) {
     var c = this.card && this.card.code;

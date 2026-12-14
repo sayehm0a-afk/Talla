@@ -366,3 +366,40 @@ body.has-savebar .app { padding-bottom: calc(var(--safe-b) + 140px); }
   .g-grid { grid-template-columns: repeat(3, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition: none !important; } }
+
+/* ───── trial, contact details, storage ───── */
+.step { display: inline-block; font-size: 12px; letter-spacing: .02em; color: var(--gold2); background: rgba(212,175,55,.1); border: 1px solid var(--line2); border-radius: 99px; padding: 3px 11px; margin-bottom: 10px; }
+.trialbar { display: flex; align-items: center; gap: 10px; margin: 14px 0 0; padding: 11px 14px; border-radius: 14px; border: 1px solid var(--line2); background: linear-gradient(135deg, rgba(212,175,55,.14), rgba(212,175,55,.04)); color: var(--gold2); font-size: 14px; text-decoration: none; }
+.trialbar .ti svg { width: 18px; height: 18px; display: block; }
+.trialbar .end { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; }
+.trialbar .end svg { width: 14px; height: 14px; }
+.trialbar.over { border-color: rgba(231,111,111,.4); background: rgba(231,111,111,.08); color: #F2B8B8; }
+.trialbar.static { margin-top: 16px; }
+.cfs { display: flex; flex-direction: column; }
+.cf { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.cfs .cf:last-child { border-bottom: 0; }
+.cfi { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: rgba(212,175,55,.12); color: var(--gold); flex: none; }
+.cfi svg { width: 18px; height: 18px; }
+.cfl { display: block; font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+.cf .input { height: 42px; }
+.cf .input[dir=ltr] { text-align: left; }
+.cmore { margin-top: 6px; border-top: 1px solid var(--line); }
+.cmore summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; padding: 12px 0 6px; color: var(--gold2); font-size: 14px; font-weight: 500; }
+.cmore summary::-webkit-details-marker { display: none; }
+.cmore summary svg { width: 16px; height: 16px; transform: rotate(90deg); transition: transform .2s; opacity: .7; }
+.cmore[open] summary svg { transform: rotate(-90deg); }
+.li .end.on { color: var(--ok); }
+.li.soon { opacity: .55; }
+.li.soon .pill { height: 22px; font-size: 11px; }
+/* guest: the photographer's card */
+.studio-card { margin: 34px auto 0; max-width: 420px; text-align: center; padding: 22px 18px 20px; border-radius: 22px; border: 1px solid var(--line2); background: radial-gradient(120% 90% at 50% 0%, rgba(212,175,55,.10), rgba(255,255,255,.02)); }
+.studio-card .st-by { display: block; font-size: 12px; letter-spacing: .04em; color: var(--muted); }
+.studio-card .st-logo { display: block; max-width: 130px; max-height: 64px; margin: 12px auto 4px; object-fit: contain; }
+.studio-card h3 { font-size: 22px; margin-top: 6px; }
+.st-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+.st-links:empty { display: none; }
+.st-l { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line2); color: var(--gold2); background: rgba(13,16,34,.35); transition: transform .15s, background .15s; }
+.st-l:active { transform: scale(.94); background: rgba(212,175,55,.16); }
+.st-l svg { width: 20px; height: 20px; }
+.st-addr { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 13px; color: var(--muted); text-decoration: none; }
+.st-addr svg { width: 15px; height: 15px; color: var(--gold); flex: none; }
