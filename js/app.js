@@ -267,8 +267,8 @@ addEventListener("hashchange", () => { if (S && profile && profile.onboarded) ro
 
 /* ───────── home ───────── */
 function topbar(left) {
-  const a = AU.account, pic = !B.demo && a && a.picture;
-  return `<div class="topbar">${left || wm()}<span class="row">${B.demo ? `<span class="pill demo">${esc(t("demo_badge"))}</span>` : ""}<button class="avatar" id="meBtn" aria-label="${esc(t("me_title"))}">${pic ? `<img src="${esc(a.picture)}" alt="" referrerpolicy="no-referrer">` : I.user}</button></span></div>`;
+  const a = AU.account, pic = (!B.demo && profile && profile.logo) || (!B.demo && a && a.picture);
+  return `<div class="topbar">${left || wm()}<span class="row">${B.demo ? `<span class="pill demo">${esc(t("demo_badge"))}</span>` : ""}<button class="avatar" id="meBtn" aria-label="${esc(t("me_title"))}">${pic ? `<img src="${esc(pic)}" alt="" referrerpolicy="no-referrer">` : I.user}</button></span></div>`;
 }
 function bindTop() { const b = $("meBtn"); if (b) b.onclick = () => { location.hash = "#/me"; }; }
 async function homeScreen() {

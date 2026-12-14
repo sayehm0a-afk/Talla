@@ -5,5 +5,5 @@
 window.TALLA_CONFIG = {
   CLIENT_ID: "118384703244-0jqh6s173ircb70s2vcora87k9fbr6nb.apps.googleusercontent.com",
   API_KEY: "AIzaSyAR1IRzwvjM0mE0gKNRKrcYvUdZFhSxgmM",
-  VERSION: "1.2 · Pilot",
+  VERSION: "1.3 · Pilot",
 };

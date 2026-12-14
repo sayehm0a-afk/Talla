@@ -404,3 +404,4 @@ body.has-savebar .app { padding-bottom: calc(var(--safe-b) + 140px); }
 .st-addr { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 13px; color: var(--muted); text-decoration: none; }
 .st-addr svg { width: 15px; height: 15px; color: var(--gold); flex: none; }
 .g-foot .g-pv { color: var(--faint); text-decoration: underline; margin-inline-start: 6px; }
+.avatar img[src^="data:"] { object-fit: contain; background: #fff; padding: 3px; }

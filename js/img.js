@@ -91,6 +91,13 @@
         if (!fs.length) { // سيلفي مقلوب على جنبه
           for (const k of [1, 3]) { fs = await F().faces(rotCanvas(c, k), 0.3); if (fs.length) break; }
         }
+        if (!fs.length) {
+          // سيلفي قريب جداً: الوجه يملأ الصورة فما يُكتشف. نحطّه وسط إطار رمادي ونرجّع المربع لإحداثيات الصورة الأصلية.
+          const W = c.width, H = c.height, px = Math.round(W * 0.35), py = Math.round(H * 0.35);
+          const p = document.createElement("canvas"); p.width = W + 2 * px; p.height = H + 2 * py;
+          const g = p.getContext("2d"); g.fillStyle = "rgb(120,120,120)"; g.fillRect(0, 0, p.width, p.height); g.drawImage(c, px, py);
+          fs = (await F().faces(p, 0.3)).map((f) => Object.assign({}, f, { b: [(f.b[0] * p.width - px) / W, (f.b[1] * p.height - py) / H, (f.b[2] * p.width) / W, (f.b[3] * p.height) / H] }));
+        }
         if (!fs.length) return null;
         return fs.sort((a, b) => b.b[2] * b.b[3] - a.b[2] * a.b[3])[0];
       },

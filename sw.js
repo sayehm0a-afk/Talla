@@ -1,6 +1,6 @@
 /* طلّة — keeps the app's own files on the phone so it opens fast and works on weak venue Wi-Fi.
    Always tries the network first, so a new version shows up straight away. Photos and Google calls are never cached here. */
-const CACHE = "talla-shell-v3";
+const CACHE = "talla-shell-v4";
 self.addEventListener("install", (e) => { self.skipWaiting(); });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()));
