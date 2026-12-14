@@ -1,0 +1,19 @@
+{
+  "name": "talla",
+  "version": "1.0.0",
+  "description": "طلّة Talla — event photo pilot",
+  "main": "mock/server.js",
+  "scripts": {
+    "build": "sh tools/build.sh",
+    "mock": "node mock/server.js",
+    "test": "node tests/gas-sim.cjs && node tests/e2e.cjs"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@tensorflow/tfjs-node": "^4.22.0",
+    "@vladmandic/face-api": "^1.7.15",
+    "jsdom": "^31.3.0",
+    "qrcode-generator": "^2.0.4"
+  },
+  "private": true
+}

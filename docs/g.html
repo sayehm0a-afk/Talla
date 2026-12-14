@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>طلّة Talla</title>
+<meta name="theme-color" content="#12152B">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="guest">
+<div class="g-top">
+  <span class="logo light"><span class="mark"></span><span data-i18n="brand"></span></span>
+  <button class="lang-btn light" id="langBtn" data-i18n="a_lang"></button>
+</div>
+
+<header class="g-hero">
+  <img class="ev-logo hidden" id="gLogo" alt="">
+  <h1 id="gName"><span class="spinner"></span></h1>
+  <div class="sub" id="gSub"></div>
+  <div class="by" id="gBy"></div>
+  <div class="g-rule"></div>
+</header>
+
+<main class="g-main">
+  <div id="gErr" class="msg err hidden" role="alert"></div>
+  <div class="center hidden" id="retryBox"><button class="btn btn-line btn-sm" id="retryBtn" data-i18n="retry"></button></div>
+
+  <section id="sConsent" class="g-card hidden">
+    <h2 data-i18n="g_consentTitle"></h2>
+    <p data-i18n="g_consentText"></p>
+    <div id="codeBox" class="hidden">
+      <label for="gCode" data-i18n="g_code"></label>
+      <input id="gCode" type="text" inputmode="numeric" autocomplete="off" data-i18n-ph="g_codePh">
+    </div>
+    <label class="check"><input type="checkbox" id="agree"> <span data-i18n="g_confirm"></span></label>
+    <button class="btn btn-gold btn-lg btn-block mt20" id="agreeBtn" disabled data-i18n="g_agree"></button>
+  </section>
+
+  <section id="sSelfie" class="hidden">
+    <div class="g-card selfie">
+      <div class="frame" id="frame">
+        <svg class="silhouette" viewBox="0 0 120 150" aria-hidden="true"><ellipse cx="60" cy="58" rx="27" ry="33"/><path d="M14 150c3-30 22-46 46-46s43 16 46 46"/></svg>
+        <img id="shot" class="hidden" alt="">
+        <div class="frame-busy hidden" id="frameBusy"><div class="spinner"></div></div>
+      </div>
+      <h2 data-i18n="g_selfieTitle"></h2>
+      <p class="tips" data-i18n="g_tips"></p>
+      <p class="status hidden" id="selfieStatus" aria-live="polite"></p>
+      <div id="selfieBtns">
+        <label class="btn btn-gold btn-lg btn-block"><span class="cam-ico" aria-hidden="true"></span><span data-i18n="g_take"></span><input type="file" accept="image/*" capture="user" id="pickCam" class="vh"></label>
+        <label class="btn btn-line btn-block mt10"><span data-i18n="g_library"></span><input type="file" accept="image/*" id="pickLib" class="vh"></label>
+      </div>
+      <div class="engine dark" data-engine></div>
+    </div>
+  </section>
+
+  <section id="sSearching" class="g-card center hidden">
+    <div class="spinner"></div>
+    <p class="mt14" id="searchText" data-i18n="g_searching"></p>
+  </section>
+
+  <section id="sResults" class="hidden">
+    <div class="res-head"><h2 id="resTitle"></h2><p class="small muted hidden" id="resMaybe" data-i18n="g_maybeSub"></p><div class="new hidden" id="resNew"></div></div>
+    <div id="emptyBox" class="g-card center hidden"><p data-i18n="g_noneSub"></p><p class="small muted m0" id="resCount"></p></div>
+    <button class="best hidden" id="best"><img id="bestImg" alt=""><span class="tag">✦ <span data-i18n="g_best"></span></span><span class="new-dot hidden" id="bestNew" data-i18n="g_newBadge"></span></button>
+    <div class="g-grid" id="grid"></div>
+    <div class="row center-row mt16">
+      <button class="btn btn-line btn-sm" id="refreshBtn" data-i18n="g_refresh"></button>
+      <button class="btn btn-line btn-sm" id="newSelfie" data-i18n="g_newSelfie"></button>
+    </div>
+  </section>
+
+  <div class="g-foot">
+    <button class="textlink hidden" id="forget" data-i18n="g_forget"></button>
+    <div id="tallaFoot" class="mt8 hidden"><span data-i18n="g_poweredBy"></span> <span class="gold">طلّة · Talla</span></div>
+  </div>
+</main>
+
+<div class="savebar hidden" id="saveBar"><div class="inner">
+  <button class="btn btn-gold btn-lg btn-block" id="saveAll"></button>
+  <div class="hint" id="saveHint"></div>
+</div></div>
+
+<div class="lightbox hidden" id="lb" role="dialog" aria-modal="true">
+  <div class="lb-top"><button class="lang-btn" id="lbClose" aria-label="close">✕</button><span class="small" id="lbInfo"></span></div>
+  <div class="lb-stage"><div class="lb-fig"><img id="lbImg" alt=""></div></div>
+  <div class="lb-bot"><span></span><button class="btn btn-gold btn-sm" id="lbSave" data-i18n="g_save"></button></div>
+</div>
+<div class="modal hidden" id="confirmBox"><div class="card"><p id="confirmMsg"></p>
+  <div class="row center-row"><button class="btn btn-navy btn-sm" id="confirmYes" data-i18n="yes"></button><button class="btn btn-ghost btn-sm" id="confirmNo" data-i18n="no"></button></div></div></div>
+<div class="toast hidden" id="toast" role="status"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/api.js"></script>
+<script src="js/face.js"></script>
+<script src="js/img.js"></script>
+<script src="js/guest.js"></script>
+</body>
+</html>
