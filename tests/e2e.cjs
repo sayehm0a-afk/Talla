@@ -22,8 +22,8 @@ const IMG_STUB = `window.TallaImg = (function(){
 
 const RES = { interceptors: [requestInterceptor((req) => {
   const u = req.url;
-  if (u.endsWith("/js/face.js")) return new Response(FACE_STUB, { headers: { "Content-Type": "text/javascript" } });
-  if (u.endsWith("/js/img.js")) return new Response(IMG_STUB, { headers: { "Content-Type": "text/javascript" } });
+  if (u.split("?")[0].endsWith("/js/face.js")) return new Response(FACE_STUB, { headers: { "Content-Type": "text/javascript" } });
+  if (u.split("?")[0].endsWith("/js/img.js")) return new Response(IMG_STUB, { headers: { "Content-Type": "text/javascript" } });
   if (/\.(ttf|png|svg|bin)(\?|$)|\/mock\/img\//.test(u)) return new Response("", { status: 204 });
 })] };
 const errors = [];
