@@ -45,7 +45,7 @@ const I18N = {
     h_sub: "مناسباتك", h_new: "مناسبة جديدة",
     h_empty: "ابدأ أول مناسبة", h_emptySub: "أنشئ مناسبة، اطبع الباركود، وارفع الصور. الضيوف يلقون صورهم تلقائياً.",
     h_free: "أول مناسبة علينا",
-    ev_line: (p, f) => `${arPhotos(p)}${p ? " · " + arFaces(f) : ""}`,
+    ev_line: (p, f) => `${arPhotos(p)}${f ? " · " + arFaces(f) : ""}`,
     ev_closed: "مقفلة", ev_live: "مفتوحة للضيوف",
     demo_badge: "تجريبي", demo_note: "أنت في النسخة التجريبية. كل شيء محفوظ على هذا الجهاز فقط.",
     // مناسبة جديدة
@@ -183,7 +183,7 @@ const I18N = {
     h_sub: "Your events", h_new: "New event",
     h_empty: "Start your first event", h_emptySub: "Create an event, print the QR and upload photos. Guests find theirs automatically.",
     h_free: "Your first event is on us",
-    ev_line: (p, f) => `${enCount(p, "photo")}${p ? " · " + enCount(f, "face") : ""}`,
+    ev_line: (p, f) => `${enCount(p, "photo")}${f ? " · " + enCount(f, "face") : ""}`,
     ev_closed: "Closed", ev_live: "Open to guests",
     demo_badge: "Demo", demo_note: "You're in the demo. Everything is kept on this device only.",
     n_title: "New event", n_name: "Event name", n_namePh: "e.g. Mohammed & Noura's wedding",

@@ -79,6 +79,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 html[dir=rtl] .flip { transform: scaleX(-1); }
 .avatar { width: 42px; height: 42px; border-radius: 50%; overflow: hidden; border: 1px solid var(--line2); background: linear-gradient(135deg, var(--navy2), var(--navy)); display: grid; place-items: center; font-weight: 600; color: var(--gold2); cursor: pointer; padding: 0; }
 .avatar img { width: 100%; height: 100%; object-fit: cover; }
+.avatar svg { width: 20px; height: 20px; }
 
 /* buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; padding: 0 22px; border-radius: 999px; border: 0; cursor: pointer; font-weight: 600; font-size: 16px; text-align: center; transition: transform .12s ease, opacity .2s, background .2s; position: relative; user-select: none; text-decoration: none; }
