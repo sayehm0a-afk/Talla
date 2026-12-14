@@ -2,7 +2,7 @@
 const tf = require("@tensorflow/tfjs-node");
 const faceapi = require("@vladmandic/face-api/dist/face-api.node.js");
 const fs = require("fs"), path = require("path");
-const MODELS = path.join(__dirname, "..", "docs", "models");
+const MODELS = path.join(__dirname, "..", "models");
 let loaded = false;
 async function load() {
   if (loaded) return;

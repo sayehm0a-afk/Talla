@@ -7,5 +7,5 @@ mkdir -p dist
   echo "// الصور تنحفظ في Google Drive حقك فقط. لا تعدّل شيء هنا."; echo
   sed '/^if (typeof module !== "undefined")/d' backend/core.js; echo
   cat backend/gas.js; } > dist/Code.gs
-cp dist/Code.gs docs/Code.gs.txt
+cp dist/Code.gs Code.gs.txt
 echo "built dist/Code.gs ($(wc -c < dist/Code.gs) bytes)"

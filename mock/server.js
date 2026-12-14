@@ -31,7 +31,7 @@ function MemStore() {
 }
 
 function start(port = 0, opts = {}) {
-  const store = MemStore(), root = path.join(__dirname, "..", "docs");
+  const store = MemStore(), root = path.join(__dirname, "..");
   const log = [];
   const run = (a, p) => {
     log.push(a);
