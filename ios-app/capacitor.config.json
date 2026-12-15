@@ -1,0 +1,11 @@
+{
+  "appId": "com.tallaphoto.app",
+  "appName": "طلّة",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#0D1022",
+    "scheme": "Talla",
+    "limitsNavigationsToAppBoundDomains": false
+  }
+}
