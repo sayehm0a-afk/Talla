@@ -10,16 +10,22 @@ const L = () => tallaLang.current;
 const root = $("app");
 const DESIGN0 = { template: "talla", title: "", subtitle: "", phrase: "find", customAr: "", customEn: "", languages: "both", logoPlate: false, contact: true };
 const TRIAL_DAYS = 7, DAY = 864e5;
-const onTrial = () => !profile.plan || profile.plan === "trial";
-const trialLeft = () => Math.max(0, TRIAL_DAYS - Math.floor((Date.now() - (profile.trialStart || Date.now())) / DAY));
-const trialOver = () => onTrial() && trialLeft() <= 0;
+/* in the iPhone app the free week is Apple's introductory offer; on the web pilot it is counted on the device */
+const NA = window.TallaApp || { native: false }, ST = NA.store, isNative = !!(NA.native && ST);
+const subActive = () => !!(isNative && ST.status && ST.status.active);
+const trialDays = () => { const p = isNative && (ST.products.month || ST.products.year); return p ? (p.eligible ? p.introDays : 0) : TRIAL_DAYS; };
+const onTrial = () => isNative ? (subActive() ? !!ST.status.trial : !B.demo) : (!profile.plan || profile.plan === "trial");
+const trialLeft = () => isNative ? (subActive() ? Math.max(0, Math.ceil(((ST.status.expires || 0) - Date.now()) / DAY)) : 0)
+  : Math.max(0, TRIAL_DAYS - Math.floor((Date.now() - (profile.trialStart || Date.now())) / DAY));
+const trialOver = () => isNative ? !B.demo && !subActive() : onTrial() && trialLeft() <= 0;
+const trialText = () => isNative && !subActive() ? (trialDays() ? t("n_tryFree", { n: trialDays() }) : t("n_subscribe")) : t("tr_left", trialLeft());
 /* the studio's contact details: [key, input kind, placeholder]; the first three show up front */
 const CONTACT = [["phone", "tel", "c_phonePh"], ["instagram", "handle", "c_handlePh"], ["snapchat", "handle", "c_handlePh"], ["whatsapp", "tel", "c_phonePh"], ["tiktok", "handle", "c_handlePh"], ["x", "handle", "c_handlePh"], ["website", "url", "c_websitePh"], ["email", "email", "c_emailPh"], ["address", "text", "c_addressPh"]];
 const PLANS = [
-  { id: "event", price: "49.99", per: "p_eventPer", name: "p_event", sub: "p_eventSub" },
-  { id: "month", price: "99.99", per: "p_monthPer", name: "p_month", sub: "p_monthSub", hot: "p_popular" },
-  { id: "year", price: "999", per: "p_yearPer", name: "p_year", sub: "p_yearSub", hot: "p_best" },
+  { id: "month", price: "49.99", per: "p_monthPer", name: "p_month", sub: "p_monthSub" },
+  { id: "year", price: "399.99", per: "p_yearPer", name: "p_year", sub: "p_yearSub", hot: "p_best" },
 ];
+const EULA = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";
 
 let ART = { ar: "", en: "", lock: "" };
 let S = null, profile = null, events = null, ev = null, photos = null, tabName = "overview", fmt = "poster";
@@ -149,7 +155,8 @@ function welcome(note) {
     </div>
     <div class="actions">
       ${note ? `<div class="msg ${note.ok ? "info" : "err"}">${esc(note.text)}</div>` : ""}
-      <button class="btn btn-white btn-lg btn-block" id="goGoogle">${I.google}<span>${esc(t("w_google"))}</span></button>
+      ${isNative ? `<button class="btn btn-apple btn-lg btn-block" id="goApple">${I.apple}<span>${esc(t("w_appleBtn"))}</span></button>` : ""}
+      <button class="btn ${isNative ? "btn-glass" : "btn-white"} btn-lg btn-block" id="goGoogle">${I.google}<span>${esc(t("w_google"))}</span></button>
       <p class="apple-note">${I.apple}<span>${esc(t("w_apple"))}</span></p>
       <button class="btn btn-glass btn-block" id="goDemo">${esc(t("w_demo"))}</button>
       <p class="hint center">${esc(t("w_terms"))}</p>
@@ -159,8 +166,27 @@ function welcome(note) {
     if (!B.googleReady) return welcome({ ok: true, text: t("w_notReady") });
     AU.signIn({ lang: L(), back: "#/" });
   };
+  if ($("goApple")) $("goApple").onclick = async () => {
+    try { await NA.apple.signIn(); NA.haptic("success"); driveScreen(); }
+    catch (e) { if (!/cancel/i.test(String(e && (e.code || e.message)))) welcome({ text: t("w_appleFail") }); }
+  };
   $("goDemo").onclick = () => { B.setMode("demo"); enter(); };
   $("chLang").onclick = () => { tallaLang.toggle(); welcome(note); };
+}
+/* after Sign in with Apple: the photos still live in the photographer's own Google Drive */
+function driveScreen() {
+  const a = NA.apple && NA.apple.account;
+  view(`<div class="onb"><div class="hero">
+    <div class="empty"><div class="art">${I.drive}</div></div>
+    <h1 class="disp">${esc(a && a.name ? t("w_driveHi", { n: a.name.split(" ")[0] }) : t("w_driveTitle"))}</h1><p class="lead">${esc(t("w_driveLead"))}</p></div>
+    <div class="actions"><button class="btn btn-white btn-lg btn-block" id="goDrive">${I.google}<span>${esc(t("w_driveBtn"))}</span></button>
+    <p class="hint center">${esc(t("w_driveNote"))}</p>
+    <button class="btn btn-glass btn-block" id="cancel">${esc(t("back"))}</button></div></div>`);
+  $("goDrive").onclick = () => {
+    if (!B.googleReady) return toast(t("w_notReady"));
+    AU.signIn({ lang: L(), back: "#/" });
+  };
+  $("cancel").onclick = () => { NA.apple.forget(); welcome(); };
 }
 function scopeScreen() {
   view(`<div class="onb"><div class="hero">
@@ -274,7 +300,7 @@ function bindTop() { const b = $("meBtn"); if (b) b.onclick = () => { location.h
 async function homeScreen() {
   view(`${topbar()}
     <div class="hello"><h1 class="disp">${esc(profile.studio ? t("h_hi", { n: profile.studio }) : t("h_hiPlain"))}</h1><p>${esc(t("h_sub"))}</p></div>
-    ${onTrial() ? `<a class="trialbar${trialOver() ? " over" : ""}" href="#/plans"><span class="ti">${I.sparkle}</span><span class="grow">${esc(t("tr_left", trialLeft()))}</span><span class="end">${esc(t("tr_cta"))}${I.chev}</span></a>` : ""}
+    ${onTrial() ? `<a class="trialbar${trialOver() && !isNative ? " over" : ""}" href="#/plans"><span class="ti">${I.sparkle}</span><span class="grow">${esc(trialText())}</span><span class="end">${esc(t("tr_cta"))}${I.chev}</span></a>` : ""}
     ${uploadBanner()}
     <button class="btn btn-gold btn-lg btn-block newbtn" id="newEv">${I.plus}<span>${esc(t("h_new"))}</span></button>
     <div id="evs">${events ? "" : `<div class="loading"><span class="spin lg"></span></div>`}</div>
@@ -326,43 +352,80 @@ function newEventSheet() {
 
 /* ───────── plans ───────── */
 function plansHtml(gate) {
+  if (isNative) return nativePlansHtml(gate);
   const cur = profile.plan || "trial";
   return `${gate && trialOver() ? `<p class="muted mt8">${esc(t("tr_endSub"))}</p>` : `<p class="muted mt8">${esc(t("p_lead"))}</p>`}
     ${onTrial() ? `<div class="trialbar static mt16${trialOver() ? " over" : ""}"><span class="ti">${I.sparkle}</span><span class="grow">${esc(t("tr_left", trialLeft()))}</span></div>` : ""}
     <div class="msg info mt16">${esc(t("p_pilot"))}</div>
-    <div class="plans">${PLANS.map((p) => `<div class="plan${p.hot === "p_popular" ? " hot" : ""}">
+    <div class="plans">${PLANS.map((p) => `<div class="plan${p.hot ? " hot" : ""}">
       ${p.hot ? `<span class="ribbon">${esc(t(p.hot))}</span>` : ""}
       <h3>${esc(t(p.name))}</h3>
       <div class="price"><b>${p.price}</b><span>${esc(t("p_sar"))} · ${esc(t(p.per))}</span></div>
       <p class="ps">${esc(t(p.sub))}</p>
-      <button class="btn ${cur === p.id ? "btn-glass" : p.hot === "p_popular" ? "btn-gold" : "btn-line"} btn-block" data-plan="${p.id}"${cur === p.id ? " disabled" : ""}>${esc(cur === p.id ? t("p_current") : t("p_choose"))}</button>
+      <button class="btn ${cur === p.id ? "btn-glass" : p.hot ? "btn-gold" : "btn-line"} btn-block" data-plan="${p.id}"${cur === p.id ? " disabled" : ""}>${esc(cur === p.id ? t("p_current") : t("p_choose"))}</button>
     </div>`).join("")}</div>
     <ul class="perks">${["p_f1", "p_f2", "p_f3", "p_f4"].map((k) => `<li>${esc(t(k))}</li>`).join("")}</ul>
     ${gate ? `<button class="btn btn-glass btn-block mt24" id="pCont">${esc(t("cancel"))}</button>` : ""}`;
 }
+/* the App Store paywall: real prices from Apple, the free week, renewal terms, restore and manage */
+function nativePlansHtml(gate) {
+  const cur = ST.plan(), days = trialDays(), P = ST.products;
+  const price = (p) => (P[p.id] && P[p.id].price) || `${p.price} ${t("p_sar")}`;
+  const m = P.month && P.month.amount, y = P.year && P.year.amount;
+  const save = m && y ? Math.round(100 * (1 - y / (12 * m))) : 33;
+  const active = subActive();
+  return `<p class="muted mt8">${esc(active ? t("p_activeUntil", { d: fmtDate(new Date(ST.status.expires || Date.now()).toISOString().slice(0, 10)) }) : gate && !days ? t("tr_endSub") : t("p_leadNative", { n: days }))}</p>
+    <div class="plans">${PLANS.map((p) => `<div class="plan${p.hot ? " hot" : ""}">
+      ${p.hot ? `<span class="ribbon">${esc(t("p_save", { n: save }))}</span>` : ""}
+      <h3>${esc(t(p.name))}</h3>
+      <div class="price"><b dir="ltr">${esc(price(p))}</b><span>${esc(t(p.per))}</span></div>
+      <p class="ps">${esc(t(p.sub))}</p>
+      ${!active && days ? `<span class="trial-chip">${I.sparkle.replace("<svg", '<svg width="13" height="13"')}${esc(t("p_trialChip", { n: days }))}</span>` : ""}
+      <button class="btn ${cur === p.id ? "btn-glass" : p.hot ? "btn-gold" : "btn-line"} btn-block" data-plan="${p.id}"${cur === p.id ? " disabled" : ""}>${esc(cur === p.id ? t("p_current") : !active && days ? t("p_startTrial", { n: days }) : t("p_subscribe"))}</button>
+    </div>`).join("")}</div>
+    <ul class="perks">${["p_f1", "p_f2", "p_f3", "p_f4"].map((k) => `<li>${esc(t(k))}</li>`).join("")}</ul>
+    <p class="paywall-fine">${esc(t("p_fine"))}</p>
+    <div class="paywall-links"><button class="textbtn" id="pRestore">${esc(t("p_restore"))}</button>${active ? `<button class="textbtn" id="pManage">${esc(t("p_manage"))}</button>` : ""}<a href="${EULA}" target="_blank" rel="noopener">${esc(t("p_eula"))}</a><a href="privacy.html" target="_blank" rel="noopener">${esc(t("privacy"))}</a></div>
+    ${gate ? `<button class="btn btn-glass btn-block mt16" id="pCont">${esc(t("cancel"))}</button>` : ""}`;
+}
 async function choosePlan(id) {
+  if (isNative) {
+    const r = await ST.buy(id);
+    if (r === "ok") { NA.haptic("success"); toast(t("p_ok")); return true; }
+    if (r !== "cancelled") toast(t(r === "pending" ? "p_pending" : r === "unavailable" ? "p_unavail" : "e_generic"));
+    return false;
+  }
   try { profile = await S.saveProfile({ plan: id, planAt: Date.now() }); } catch (e) { toast(errText(e)); return false; }
   const p = PLANS.find((x) => x.id === id);
   toast(t("p_chosen", { p: t(p.name) }));
   return true;
 }
+function bindPlans(box, done, stay) {
+  box.querySelectorAll("[data-plan]").forEach((b) => b.onclick = async () => { b.disabled = true; const ok = await choosePlan(b.dataset.plan); b.disabled = false; if (ok) done(); else if (stay) stay(); });
+  const r = box.querySelector("#pRestore");
+  if (r) r.onclick = async () => { r.disabled = true; const s = await ST.restore(); r.disabled = false; toast(t(s && s.active ? "p_restored" : "p_noRestore")); if (s && s.active) done(); };
+  const m = box.querySelector("#pManage");
+  if (m) m.onclick = async () => { await ST.manage(); await ST.refresh(); done(); };
+}
 function plansSheet(then) {
-  const sh = sheet(`<h2 class="disp">${esc(t(trialOver() ? "tr_endTitle" : "p_title"))}</h2>${plansHtml(true)}`);
-  sh.querySelectorAll("[data-plan]").forEach((b) => b.onclick = async () => { b.disabled = true; if (await choosePlan(b.dataset.plan)) { closeSheet(); then && then(); } else b.disabled = false; });
+  const sh = sheet(`<h2 class="disp">${esc(t(trialOver() ? (isNative ? "p_title" : "tr_endTitle") : "p_title"))}</h2>${plansHtml(true)}`);
+  bindPlans(sh, () => { closeSheet(); then && then(); });
   sh.querySelector("#pCont").onclick = closeSheet;
 }
 function plansScreen() {
   view(`${topbar(`<button class="iconbtn" id="bk" aria-label="${esc(t("back"))}">${I.back}</button>`)}
     <div class="ev-head"><h1 class="disp">${esc(t("p_title"))}</h1></div>${plansHtml(false)}`);
   bindTop(); $("bk").onclick = () => history.length > 1 ? history.back() : (location.hash = "#/me");
-  root.querySelectorAll("[data-plan]").forEach((b) => b.onclick = async () => { b.disabled = true; await choosePlan(b.dataset.plan); plansScreen(); });
+  bindPlans(root, plansScreen, isNative ? null : plansScreen);
 }
 
 /* ───────── account & settings ───────── */
 function meScreen() {
   const a = AU.account || {};
-  const plan = onTrial() ? t("tr_left", trialLeft()).replace(/^[^:]*:\s*/, "") : t(PLANS.find((p) => p.id === profile.plan).name);
-  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  const plan = isNative ? (!subActive() ? t("p_none") : ST.status.trial ? t("tr_left", trialLeft()).replace(/^[^:]*:\s*/, "") : t(ST.plan() === "year" ? "p_year" : "p_month"))
+    : onTrial() ? t("tr_left", trialLeft()).replace(/^[^:]*:\s*/, "") : t((PLANS.find((p) => p.id === profile.plan) || PLANS[0]).name);
+  const standalone = isNative || matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  const apple = isNative && NA.apple.account;
   view(`${topbar(`<button class="iconbtn" id="bk" aria-label="${esc(t("back"))}">${I.back}</button>`)}
     <div class="ev-head"><h1 class="disp">${esc(t("me_title"))}</h1></div>
     <div class="sect"><div class="label">${esc(t("me_profile"))}</div><div class="card">
@@ -381,17 +444,24 @@ function meScreen() {
     </div><p class="hint mt8">${esc(t("st_note"))}</p></div>
     <div class="sect"><div class="label">${esc(t("me_account"))}</div><div class="list">
       <div class="li"><span class="lic">${B.demo ? I.phone : I.user}</span><span class="grow"><span class="t">${esc(B.demo ? t("me_demo") : t("me_google"))}</span><span class="s">${esc(B.demo ? t("demo_note") : a.email || "")}</span></span></div>
+      ${apple ? `<div class="li"><span class="lic">${I.apple}</span><span class="grow"><span class="t">${esc(t("me_apple"))}</span><span class="s">${esc(apple.email || apple.name || "")}</span></span><span class="end on">${I.check}</span></div>` : ""}
       <a class="li" href="#/plans"><span class="lic">${I.crown}</span><span class="grow"><span class="t">${esc(t("me_plan"))}</span></span><span class="end">${esc(plan)}${I.chev}</span></a>
+      ${isNative ? `<button class="li" id="mRestore"><span class="lic">${I.sparkle}</span><span class="grow"><span class="t">${esc(t("p_restore"))}</span></span><span class="end">${I.chev}</span></button>` : ""}
+      ${subActive() ? `<button class="li" id="mManage"><span class="lic">${I.gear}</span><span class="grow"><span class="t">${esc(t("p_manage"))}</span></span><span class="end">${I.chev}</span></button>` : ""}
     </div></div>
     <div class="sect"><div class="label">${esc(t("me_app"))}</div><div class="list">
       <button class="li" id="mLang"><span class="lic">${I.globe}</span><span class="grow"><span class="t">${esc(t("me_lang"))}</span></span><span class="end">${L() === "ar" ? "العربية" : "English"}${I.chev}</span></button>
       ${standalone ? "" : `<div class="li"><span class="lic">${I.phone}</span><span class="grow"><span class="t">${esc(t("me_install"))}</span><span class="s">${esc(t("me_installSub"))}</span></span></div>`}
       <button class="li danger" id="mOut"><span class="lic">${I.out}</span><span class="grow"><span class="t">${esc(t(B.demo ? "me_demoOut" : "me_out"))}</span></span></button>
+      ${B.demo ? "" : `<button class="li danger" id="mDel"><span class="lic">${I.trash || I.out}</span><span class="grow"><span class="t">${esc(t("me_del"))}</span><span class="s">${esc(t("me_delSub"))}</span></span></button>`}
     </div></div>
     <p class="hint center mt24">طلّة · Talla ${esc(C.VERSION || "")}</p>
     <p class="hint center"><a href="privacy.html" target="_blank" rel="noopener">${t("privacy")}</a> · <a href="terms.html" target="_blank" rel="noopener">${t("terms")}</a></p>`);
   bindTop();
   $("bk").onclick = () => { location.hash = "#/"; };
+  if ($("mRestore")) $("mRestore").onclick = async () => { const s = await ST.restore(); toast(t(s && s.active ? "p_restored" : "p_noRestore")); meScreen(); };
+  if ($("mManage")) $("mManage").onclick = async () => { await ST.manage(); await ST.refresh(); meScreen(); };
+  if ($("mDel")) $("mDel").onclick = deleteAccount;
   let logo = profile.logo || "";
   const paint = () => {
     $("mLogoBox").className = "logo-box" + (logo ? " has" : "");
@@ -760,8 +830,44 @@ addEventListener("beforeunload", (e) => { if (Q.some((x) => active(x) && x.st !=
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && qRunning) lockScreen(); });
 
 /* ───────── start ───────── */
+/* delete the account: Talla keeps nothing on a server, so this removes the studio folder from their Drive and everything on this phone */
+function deleteAccount() {
+  const sh = sheet(`<h2 class="disp">${esc(t("me_del"))}</h2><p class="muted mt8">${esc(t("me_delConfirm"))}</p>
+    <button class="btn btn-danger btn-lg btn-block mt20" id="dGo">${esc(t("me_delGo"))}</button><button class="btn btn-glass btn-block mt8" id="dNo">${esc(t("cancel"))}</button>`);
+  sh.querySelector("#dNo").onclick = closeSheet;
+  sh.querySelector("#dGo").onclick = async () => {
+    const b = sh.querySelector("#dGo"); b.disabled = true;
+    try { await S.d.trash(await S.root()); }
+    catch (e) { if (!authLost(e)) { b.disabled = false; return toast(errText(e)); } }
+    try { await AU.signOut(); } catch {}
+    Object.keys(localStorage).filter((k) => k.startsWith("talla:") && k !== "talla:lang").forEach((k) => localStorage.removeItem(k));
+    if (isNative) NA.apple.forget();
+    try { await qdb.clear(); } catch {}
+    closeSheet(); B.setMode(""); S = null; profile = null; events = null;
+    toast(t("me_deleted")); location.hash = "#/"; welcome();
+  };
+}
+/* App Store screenshots: the build machine opens the app on one screen with a sample studio */
+async function shotScreen(shot) {
+  if (shot === "welcome") { B.setMode(""); return welcome(); }
+  B.setMode("demo"); S = B.studio();
+  const ar = L() === "ar";
+  profile = await S.profile();
+  if (!profile.onboarded) profile = await S.saveProfile({ studio: ar ? "استوديو لمسة" : "Lamsa Studio", onboarded: true, plan: "trial", trialStart: Date.now(), contact: { instagram: "lamsa.studio" } });
+  let list = await S.events();
+  if (!list.length) {
+    for (const e of ar ? [["زفاف سارة وفهد", "2026-12-24", "قاعة الياسمين، الرياض"], ["حفل تخرج دفعة 2026", "2026-12-18", "جدة"]] : [["Sara & Fahad's Wedding", "2026-12-24", "Al Yasmin Hall, Riyadh"], ["Class of 2026 Graduation", "2026-12-18", "Jeddah"]])
+      await S.create({ name: e[0], date: e[1], sub: e[2], studio: profile.studio, logo: "", contact: profile.contact });
+    list = await S.events();
+  }
+  const first = list.find((e) => /سارة|Sara/.test(e.name)) || list[0];
+  location.hash = { home: "#/", event: "#/e/" + first.id + "/overview", poster: "#/e/" + first.id + "/qr", plans: "#/plans" }[shot] || "#/";
+  return enter();
+}
 async function boot() {
   tallaLang.init();
+  const shot = isNative ? await NA.ready : null;
+  if (shot) { tallaLang.set(shot.lang); await loadArt(); return shotScreen(shot.shot); }
   const ret = AU.takeRedirect();
   await loadArt();
   const firstRun = !store.get("talla:lang");
@@ -772,10 +878,10 @@ async function boot() {
     if (!ret.drive) { B.setMode("google"); return scopeScreen(); }
     B.setMode("google");
   }
-  if (!B.mode) return welcome();
+  if (!B.mode) return isNative && NA.apple.account ? driveScreen() : welcome();
   if (B.mode === "google" && !AU.valid()) return AU.known ? backScreen() : welcome();
   enter();
 }
-if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+if (!isNative && "serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 boot();
 }
