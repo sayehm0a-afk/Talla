@@ -2,6 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>/* iPhone app sign-in: Google sends the photographer back here, and this hands the answer to the app */
+(function(){var h=location.hash;if(/(^#|&)(access_token|error)=/.test(h)&&/[#&]state=ios\./.test(h))location.replace("talla://oauth"+h);})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>طلّة · Talla</title>
 <meta name="description" content="طلّة: كل ضيف يلقى صوره بلحظة · Talla: every guest finds their photos in a moment">
@@ -32,6 +34,7 @@
 <script src="js/mockdrive.js?v=202612141838"></script>
 <script src="js/gdrive.js?v=202612141838"></script>
 <script src="js/gauth.js?v=202612141838"></script>
+<script src="js/native.js?v=202612141838"></script>
 <script src="js/cloud.js?v=202612141838"></script>
 <script src="js/backend.js?v=202612141838"></script>
 <script src="js/app.js?v=202612141838"></script>

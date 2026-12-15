@@ -12,7 +12,10 @@
     if (!d) { d = TallaCloud.rid(8); ls("talla:dev", d); }
     return d;
   }
-  function base() { return new URL("g.html", location.href).href.split("#")[0]; }
+  function base(demo) {
+    var app = window.TallaApp && window.TallaApp.native && !demo; // the iPhone app hands guests the public page
+    return new URL("g.html", app ? window.TallaApp.publicBase : location.href).href.split("#")[0];
+  }
 
   window.TallaBackend = {
     get mode() { return ls(MODE) || ""; },
@@ -25,7 +28,7 @@
       return new TallaCloud.Studio(drive, { device: device() + (demo ? "x" : ""), local: local });
     },
     /* guests open g.html#<event card id>; demo links carry demo: and only open on this device */
-    guestLink: function (ev) { return base() + "#" + (this.demo ? "demo:" : "") + ev.pub; },
+    guestLink: function (ev) { return base(this.demo) + "#" + (this.demo ? "demo:" : "") + ev.pub; },
     parseGuest: function (hash) {
       var h = decodeURIComponent(String(hash || "").replace(/^#/, ""));
       var m = h.match(/^(demo:)?([A-Za-z0-9_-]{10,80})$/);

@@ -58,7 +58,7 @@ public class TallaNativePlugin: CAPPlugin, CAPBridgedPlugin, ASWebAuthentication
     override public func load() {
         // Renewals, refunds and purchases made on another device arrive here.
         updates = Task.detached { [weak self] in
-            for await result in Transaction.updates {
+            for await result in StoreKit.Transaction.updates {
                 if case .verified(let t) = result { await t.finish() }
                 self?.notifyListeners("subscription", data: [:])
             }
@@ -201,8 +201,8 @@ public class TallaNativePlugin: CAPPlugin, CAPBridgedPlugin, ASWebAuthentication
     }
 
     private func status() async -> [String: Any] {
-        var best: Transaction? = nil
-        for await r in Transaction.currentEntitlements {
+        var best: StoreKit.Transaction? = nil
+        for await r in StoreKit.Transaction.currentEntitlements {
             guard case .verified(let t) = r, t.productType == .autoRenewable, t.revocationDate == nil else { continue }
             if let b = best, (b.expirationDate ?? .distantPast) >= (t.expirationDate ?? .distantPast) { continue }
             best = t
@@ -210,7 +210,7 @@ public class TallaNativePlugin: CAPPlugin, CAPBridgedPlugin, ASWebAuthentication
         guard let t = best else { return ["active": false] }
         var o: [String: Any] = ["active": true, "productId": t.productID]
         if let e = t.expirationDate { o["expires"] = e.timeIntervalSince1970 * 1000 }
-        o["trial"] = t.offerType == .introductory
+        o["trial"] = t.offerType == StoreKit.Transaction.OfferType.introductory
         return o
     }
 

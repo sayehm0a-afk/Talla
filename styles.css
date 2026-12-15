@@ -405,3 +405,15 @@ body.has-savebar .app { padding-bottom: calc(var(--safe-b) + 140px); }
 .st-addr svg { width: 15px; height: 15px; color: var(--gold); flex: none; }
 .g-foot .g-pv { color: var(--faint); text-decoration: underline; margin-inline-start: 6px; }
 .avatar img[src^="data:"] { object-fit: contain; background: #fff; padding: 3px; }
+
+/* ───────── iPhone app ───────── */
+.native-back{position:fixed;top:calc(env(safe-area-inset-top) + 8px);inset-inline-start:12px;z-index:60;padding:8px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.45);background:rgba(13,16,34,.82);color:#E9D48A;font:600 13px/1 inherit;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.btn-apple{background:#fff;color:#000}
+.btn-apple svg{width:18px;height:18px}
+.paywall-fine{font-size:12px;line-height:1.6;opacity:.72;margin-top:14px;text-align:center}
+.paywall-fine a,.paywall-links button{color:inherit;text-decoration:underline}
+.paywall-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:12.5px;opacity:.85}
+.paywall-links button{background:none;border:0;padding:4px;font:inherit}
+.plan .per-month{display:block;font-size:12.5px;opacity:.75;margin-top:4px}
+.plan .trial-chip{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:999px;background:rgba(212,175,55,.14);color:#E9D48A;font-size:12.5px}
+html.native .apple-note{display:none}
