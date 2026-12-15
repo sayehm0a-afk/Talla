@@ -558,7 +558,7 @@ function tabOverview() {
     <div class="sect"><div class="label">${esc(t("g_share"))}</div><div class="card gold">
       <div class="share"><div class="qr" id="qrMini">${PO.svg("table", ev.logo || null).replace(/<svg /, '<svg preserveAspectRatio="xMidYMid slice" ')}</div>
         <div class="grow"><p class="small muted">${esc(t("g_shareSub"))}</p></div></div>
-      <div class="linkbox">${esc(link)}</div>
+      <div class="linkbox">${esc(isNative ? link.replace(/^capacitor:\/\/localhost\//, NA.publicBase) : link)}</div>
       <div class="row wrap mt12">
         <button class="btn btn-gold btn-sm grow" id="gShare">${I.share.replace("<svg", '<svg class="ic"')}<span>${esc(t(navigator.share ? "g_send" : "g_copy"))}</span></button>
         <a class="btn btn-glass btn-sm grow" href="${esc(link)}" target="_blank" rel="noopener">${esc(t("g_open"))}</a>
@@ -850,10 +850,11 @@ function deleteAccount() {
 /* App Store screenshots: the build machine opens the app on one screen with a sample studio */
 async function shotScreen(shot) {
   if (shot === "welcome") { B.setMode(""); return welcome(); }
+  const ar = L() === "ar", studio = ar ? "استوديو لمسة" : "Lamsa Studio";
   B.setMode("demo"); S = B.studio();
-  const ar = L() === "ar";
   profile = await S.profile();
-  if (!profile.onboarded) profile = await S.saveProfile({ studio: ar ? "استوديو لمسة" : "Lamsa Studio", onboarded: true, plan: "trial", trialStart: Date.now(), contact: { instagram: "lamsa.studio" } });
+  if (profile.onboarded && profile.studio !== studio) { await B.endDemo(); B.setMode("demo"); S = B.studio(); profile = await S.profile(); }
+  if (!profile.onboarded) profile = await S.saveProfile({ studio, onboarded: true, plan: "trial", trialStart: Date.now(), contact: { instagram: "lamsa.studio" } });
   let list = await S.events();
   if (!list.length) {
     for (const e of ar ? [["زفاف سارة وفهد", "2026-12-24", "قاعة الياسمين، الرياض"], ["حفل تخرج دفعة 2026", "2026-12-18", "جدة"]] : [["Sara & Fahad's Wedding", "2026-12-24", "Al Yasmin Hall, Riyadh"], ["Class of 2026 Graduation", "2026-12-18", "Jeddah"]])

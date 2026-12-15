@@ -173,7 +173,10 @@ html[dir=rtl] .sw input:checked + i::after { transform: translateX(-20px); }
 /* ─── onboarding ─── */
 .onb { min-height: calc(100dvh - var(--safe-t) - var(--safe-b) - 36px); display: flex; flex-direction: column; }
 .onb .hero { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px 4px; }
-.onb .hero .wm { height: 72px; margin-bottom: 22px; }
+.onb .hero .wm { height: 72px; max-width: 100%; margin-bottom: 22px; }
+html[lang=en] .onb .hero .wm { height: 46px; }
+.wm svg { max-width: 100%; }
+html.native, html.native body { overflow-x: hidden; }
 .onb h1 { font-size: clamp(26px, 7.2vw, 33px); }
 html[lang=en] .onb h1 { font-size: clamp(31px, 9vw, 42px); }
 .onb .lead { color: var(--muted); margin-top: 12px; max-width: 30em; font-size: 15.5px; }

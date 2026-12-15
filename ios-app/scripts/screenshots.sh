@@ -10,6 +10,8 @@ UDID="$(xcrun simctl create talla-shots "$DEV_TYPE" "$RUNTIME")"
 xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
 xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 || true
 xcrun simctl install "$UDID" "$APP"
+# warm-up: the first launch after install is slow (web view start-up)
+xcrun simctl launch "$UDID" com.tallaphoto.app -tallaShot home -tallaShotLang ar >/dev/null; sleep 25
 for LANG in ar en; do
   for SHOT in welcome home event poster plans; do
     xcrun simctl terminate "$UDID" com.tallaphoto.app >/dev/null 2>&1 || true
