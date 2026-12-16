@@ -354,7 +354,7 @@ public class TallaNativePlugin extends Plugin implements PurchasesUpdatedListene
         }
         currentPurchases(list -> {
             JSObject s = status(list);
-            s.put("status", s.getBool("active", false) ? "ok" : isPending ? "pending" : "error");
+            s.put("status", s.optBoolean("active", false) ? "ok" : isPending ? "pending" : "error");
             call.resolve(s);
         });
     }
