@@ -20,8 +20,13 @@ adb logcat -c
 shot home ar; sleep 30
 for LANG in ar en; do
   for SHOT in welcome home event poster plans; do
-    shot "$SHOT" "$LANG"; sleep 14
-    adb exec-out screencap -p > "$OUT/$LANG-$SHOT.png" && echo "saved $LANG-$SHOT"
+    for TRY in 1 2 3; do
+      shot "$SHOT" "$LANG"; sleep $((14 + TRY * 6))
+      adb exec-out screencap -p > "$OUT/$LANG-$SHOT.png"
+      # a nearly empty picture means the screen was still loading: take it again
+      [ "$(stat -c %s "$OUT/$LANG-$SHOT.png")" -gt 300000 ] && break
+    done
+    echo "saved $LANG-$SHOT (try $TRY)"
   done
 done
 # web page errors from the app, if any
