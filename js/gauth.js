@@ -18,7 +18,7 @@
     try { st = JSON.parse(sessionStorage.getItem(STATE) || localStorage.getItem(STATE) || "null"); } catch (e) {}
     sessionStorage.removeItem(STATE); localStorage.removeItem(STATE);
     if (fixUrl) history.replaceState(null, "", location.pathname + location.search + ((st && st.back) || "#/"));
-    var got = String(p.get("state") || "").replace(/^ios\./, "");
+    var got = String(p.get("state") || "").replace(/^(ios|android)\./, "");
     if (!st || got !== st.s) return { ok: false, error: "state" };
     if (p.get("error")) return { ok: false, error: p.get("error") === "access_denied" ? "denied" : p.get("error"), back: st.back };
     var granted = (p.get("scope") || "").split(" ");
@@ -33,7 +33,7 @@
     try { var kept = JSON.parse(sessionStorage.getItem("talla:authres") || "null"); sessionStorage.removeItem("talla:authres"); return kept; } catch (e) { return null; }
   }
 
-  /** Builds Google's sign-in address. prefix "ios." marks a sign-in from the iPhone app. */
+  /** Builds Google's sign-in address. prefix "ios." or "android." marks a sign-in from the phone app. */
   function authUrl(opts, prefix) {
     opts = opts || {};
     var s = Math.random().toString(36).slice(2) + Date.now().toString(36);

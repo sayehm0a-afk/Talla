@@ -1,0 +1,95 @@
+# طلّة Talla — builds the Android app on GitHub's free Linux machines (this repository is public, so it costs nothing).
+# Results (build log, errors, the test app, the Google Play bundle, screenshots) are pushed to the ci-android branch.
+name: Android app
+on:
+  push:
+    branches: [android-dev]
+    paths: ["android-app/**", "js/**", "lib/**", "img/**", "fonts/**", "models/**", "index.html", "g.html", "styles.css", "privacy.html", "terms.html", ".github/workflows/android.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: android-app
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # the run itself never shows as failed, so nobody gets failure e-mails; read the result in ci-android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Prepare the app
+        continue-on-error: true
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          cd android-app
+          npm ci --no-audit --no-fund
+          bash scripts/copy-web.sh
+          npx cap sync android
+      - name: Upload key (only when it has been added to the repository's secrets)
+        continue-on-error: true
+        env:
+          KS: ${{ secrets.TALLA_UPLOAD_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/upload.jks"
+            echo "TALLA_KEYSTORE=$RUNNER_TEMP/upload.jks" >> "$GITHUB_ENV"
+            echo "signed" > "$RUNNER_TEMP/out/signing.txt"
+          else
+            echo "unsigned (no upload key in secrets yet)" > "$RUNNER_TEMP/out/signing.txt"
+          fi
+      - name: Build the test app and the Google Play bundle
+        continue-on-error: true
+        env:
+          TALLA_VERSION_CODE: ${{ github.run_number }}
+          TALLA_KEYSTORE_PASSWORD: ${{ secrets.TALLA_UPLOAD_KEYSTORE_PASSWORD }}
+          TALLA_KEY_ALIAS: ${{ secrets.TALLA_UPLOAD_KEY_ALIAS }}
+          TALLA_KEY_PASSWORD: ${{ secrets.TALLA_UPLOAD_KEY_PASSWORD }}
+        run: |
+          echo 1 > "$RUNNER_TEMP/out/build-status.txt"
+          cd android-app/android
+          set +e
+          ./gradlew --no-daemon assembleDebug bundleRelease > "$RUNNER_TEMP/out/build.log" 2>&1
+          code=$?
+          echo "$code" > "$RUNNER_TEMP/out/build-status.txt"
+          grep -E "(error:|e: |FAILURE|What went wrong|\.java:[0-9]+: )" "$RUNNER_TEMP/out/build.log" | head -150 > "$RUNNER_TEMP/out/errors.txt" || true
+          tail -40 "$RUNNER_TEMP/out/build.log"
+          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/out/talla-test.apk" 2>/dev/null || true
+          cp app/build/outputs/bundle/release/app-release.aab "$RUNNER_TEMP/out/talla-release.aab" 2>/dev/null || true
+      - name: Turn on the emulator's hardware speed-up
+        continue-on-error: true
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Google Play screenshots
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: Nexus 5X
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash android-app/scripts/screenshots.sh "$RUNNER_TEMP/out/talla-test.apk" "$RUNNER_TEMP/out/screenshots"
+      - name: Publish results to the ci-android branch
+        if: always()
+        continue-on-error: true
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd "$RUNNER_TEMP/out"
+          rm -f "$RUNNER_TEMP/upload.jks"
+          echo "${{ github.sha }} build=$(cat build-status.txt 2>/dev/null || echo none) $(cat signing.txt 2>/dev/null) $(date -u +%FT%TZ)" > run.txt
+          git init -q -b ci-android
+          git add -A
+          git -c user.name=talla-ci -c user.email=ci@users.noreply.github.com commit -qm "Android results for ${{ github.sha }}"
+          git push -qf "https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git" ci-android || true

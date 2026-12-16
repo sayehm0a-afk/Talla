@@ -12,10 +12,13 @@ const DESIGN0 = { template: "talla", title: "", subtitle: "", phrase: "find", cu
 const TRIAL_DAYS = 7, DAY = 864e5;
 /* in the iPhone app the free week is Apple's introductory offer; on the web pilot it is counted on the device */
 const NA = window.TallaApp || { native: false }, ST = NA.store, isNative = !!(NA.native && ST);
+const isAndroid = isNative && NA.platform === "android", isIOS = isNative && !isAndroid;
+/* Android: Google Play pays and manages the subscription; iPhone: Apple */
+const tg = (k, v) => t(isAndroid && (k + "G") in I18N.ar ? k + "G" : k, v);
 const subActive = () => !!(isNative && ST.status && ST.status.active);
 const trialDays = () => { const p = isNative && (ST.products.month || ST.products.year); return p ? (p.eligible ? p.introDays : 0) : TRIAL_DAYS; };
 const onTrial = () => isNative ? (subActive() ? !!ST.status.trial : !B.demo) : (!profile.plan || profile.plan === "trial");
-const trialLeft = () => isNative ? (subActive() ? Math.max(0, Math.ceil(((ST.status.expires || 0) - Date.now()) / DAY)) : 0)
+const trialLeft = () => isNative ? (subActive() ? Math.max(0, Math.ceil(((ST.status.expires || Date.now()) - Date.now()) / DAY)) : 0)
   : Math.max(0, TRIAL_DAYS - Math.floor((Date.now() - (profile.trialStart || Date.now())) / DAY));
 const trialOver = () => isNative ? !B.demo && !subActive() : onTrial() && trialLeft() <= 0;
 const trialText = () => isNative && !subActive() ? (trialDays() ? t("n_tryFree", { n: trialDays() }) : t("n_subscribe")) : t("tr_left", trialLeft());
@@ -25,7 +28,7 @@ const PLANS = [
   { id: "month", price: "49.99", per: "p_monthPer", name: "p_month", sub: "p_monthSub" },
   { id: "year", price: "399.99", per: "p_yearPer", name: "p_year", sub: "p_yearSub", hot: "p_best" },
 ];
-const EULA = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";
+const EULA = isAndroid ? "terms.html" : "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";
 
 let ART = { ar: "", en: "", lock: "" };
 let S = null, profile = null, events = null, ev = null, photos = null, tabName = "overview", fmt = "poster";
@@ -155,8 +158,8 @@ function welcome(note) {
     </div>
     <div class="actions">
       ${note ? `<div class="msg ${note.ok ? "info" : "err"}">${esc(note.text)}</div>` : ""}
-      ${isNative ? `<button class="btn btn-apple btn-lg btn-block" id="goApple">${I.apple}<span>${esc(t("w_appleBtn"))}</span></button>` : ""}
-      <button class="btn ${isNative ? "btn-glass" : "btn-white"} btn-lg btn-block" id="goGoogle">${I.google}<span>${esc(t("w_google"))}</span></button>
+      ${isIOS ? `<button class="btn btn-apple btn-lg btn-block" id="goApple">${I.apple}<span>${esc(t("w_appleBtn"))}</span></button>` : ""}
+      <button class="btn ${isIOS ? "btn-glass" : "btn-white"} btn-lg btn-block" id="goGoogle">${I.google}<span>${esc(t("w_google"))}</span></button>
       <p class="apple-note">${I.apple}<span>${esc(t("w_apple"))}</span></p>
       <button class="btn btn-glass btn-block" id="goDemo">${esc(t("w_demo"))}</button>
       <p class="hint center">${esc(t("w_terms"))}</p>
@@ -374,7 +377,7 @@ function nativePlansHtml(gate) {
   const m = P.month && P.month.amount, y = P.year && P.year.amount;
   const save = m && y ? Math.round(100 * (1 - y / (12 * m))) : 33;
   const active = subActive();
-  return `<p class="muted mt8">${esc(active ? t("p_activeUntil", { d: fmtDate(new Date(ST.status.expires || Date.now()).toISOString().slice(0, 10)) }) : gate && !days ? t("tr_endSub") : t("p_leadNative", { n: days }))}</p>
+  return `<p class="muted mt8">${esc(active ? (ST.status.expires ? t("p_activeUntil", { d: fmtDate(new Date(ST.status.expires).toISOString().slice(0, 10)) }) : t("p_activeG")) : gate && !days ? t("tr_endSub") : t("p_leadNative", { n: days }))}</p>
     <div class="plans">${PLANS.map((p) => `<div class="plan${p.hot ? " hot" : ""}">
       ${p.hot ? `<span class="ribbon">${esc(t("p_save", { n: save }))}</span>` : ""}
       <h3>${esc(t(p.name))}</h3>
@@ -384,7 +387,7 @@ function nativePlansHtml(gate) {
       <button class="btn ${cur === p.id ? "btn-glass" : p.hot ? "btn-gold" : "btn-line"} btn-block" data-plan="${p.id}"${cur === p.id ? " disabled" : ""}>${esc(cur === p.id ? t("p_current") : !active && days ? t("p_startTrial", { n: days }) : t("p_subscribe"))}</button>
     </div>`).join("")}</div>
     <ul class="perks">${["p_f1", "p_f2", "p_f3", "p_f4"].map((k) => `<li>${esc(t(k))}</li>`).join("")}</ul>
-    <p class="paywall-fine">${esc(t("p_fine"))}</p>
+    <p class="paywall-fine">${esc(tg("p_fine"))}</p>
     <div class="paywall-links"><button class="textbtn" id="pRestore">${esc(t("p_restore"))}</button>${active ? `<button class="textbtn" id="pManage">${esc(t("p_manage"))}</button>` : ""}<a href="${EULA}" target="_blank" rel="noopener">${esc(t("p_eula"))}</a><a href="privacy.html" target="_blank" rel="noopener">${esc(t("privacy"))}</a></div>
     ${gate ? `<button class="btn btn-glass btn-block mt16" id="pCont">${esc(t("cancel"))}</button>` : ""}`;
 }
@@ -558,7 +561,7 @@ function tabOverview() {
     <div class="sect"><div class="label">${esc(t("g_share"))}</div><div class="card gold">
       <div class="share"><div class="qr" id="qrMini">${PO.svg("table", ev.logo || null).replace(/<svg /, '<svg preserveAspectRatio="xMidYMid slice" ')}</div>
         <div class="grow"><p class="small muted">${esc(t("g_shareSub"))}</p></div></div>
-      <div class="linkbox">${esc(isNative ? link.replace(/^capacitor:\/\/localhost\//, NA.publicBase) : link)}</div>
+      <div class="linkbox">${esc(isNative ? link.replace(/^(capacitor|https?):\/\/localhost\//, NA.publicBase) : link)}</div>
       <div class="row wrap mt12">
         <button class="btn btn-gold btn-sm grow" id="gShare">${I.share.replace("<svg", '<svg class="ic"')}<span>${esc(t(navigator.share ? "g_send" : "g_copy"))}</span></button>
         <a class="btn btn-glass btn-sm grow" href="${esc(link)}" target="_blank" rel="noopener">${esc(t("g_open"))}</a>
@@ -832,7 +835,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 /* ───────── start ───────── */
 /* delete the account: Talla keeps nothing on a server, so this removes the studio folder from their Drive and everything on this phone */
 function deleteAccount() {
-  const sh = sheet(`<h2 class="disp">${esc(t("me_del"))}</h2><p class="muted mt8">${esc(t("me_delConfirm"))}</p>
+  const sh = sheet(`<h2 class="disp">${esc(t("me_del"))}</h2><p class="muted mt8">${esc(tg("me_delConfirm"))}</p>
     <button class="btn btn-danger btn-lg btn-block mt20" id="dGo">${esc(t("me_delGo"))}</button><button class="btn btn-glass btn-block mt8" id="dNo">${esc(t("cancel"))}</button>`);
   sh.querySelector("#dNo").onclick = closeSheet;
   sh.querySelector("#dGo").onclick = async () => {

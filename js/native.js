@@ -1,7 +1,7 @@
-/* طلّة — the iPhone app's bridge to the phone. On the web this file only sets TallaApp.native = false.
-   In the app it adds: Google sign-in in the system sheet, Sign in with Apple, App Store subscriptions,
-   the iOS share sheet (which also saves to Photos), links in in-app Safari, haptics, and the
-   screenshot mode the build machine uses for the App Store pictures. */
+/* طلّة — the phone app's bridge to the phone (iPhone and Android). On the web this file only sets TallaApp.native = false.
+   In the app it adds: Google sign-in in the system sheet (iPhone) or a browser tab (Android), Sign in with Apple (iPhone),
+   App Store or Google Play subscriptions, the share sheet, links in an in-app browser, haptics, the Android back
+   button, and the screenshot mode the build machines use for the store pictures. */
 (function () {
   "use strict";
   var Cap = window.Capacitor;
@@ -9,6 +9,8 @@
   var C = window.TALLA_CONFIG || (window.TALLA_CONFIG = {});
   var PUBLIC = C.PUBLIC_BASE || "https://sayehm0a-afk.github.io/Talla/";
   var N = null;
+  var platform = native && Cap.getPlatform ? Cap.getPlatform() : "web"; // "ios" | "android" | "web"
+  var android = platform === "android";
   if (native) N = Cap.registerPlugin ? Cap.registerPlugin("TallaNative") : (Cap.Plugins && Cap.Plugins.TallaNative) || null;
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { return null; } }
 
@@ -47,6 +49,8 @@
       } catch (e) { return "error"; }
     },
     async restore() { if (!N) return store.status; try { store.status = await N.restore(); } catch (e) {} return store.status; },
+    /* where the subscription is paid and managed: "apple" on iPhone, "google" on Android */
+    get vendor() { return android ? "google" : "apple"; },
     manage() { if (N) N.manage().catch(function () {}); },
     plan() { var s = store.status; return !s.active ? "" : s.productId === IDS.year ? "year" : "month"; },
   };
@@ -65,16 +69,44 @@
     forget() { ls("talla:apple", null); },
   };
 
-  /* the iPhone version of TallaAuth.signIn: Google's page opens in the system sheet and comes back here */
+  /* Google's answer: after # on iPhone (talla://oauth#...), after ? on Android (talla://oauth?...) */
+  function answer(u) { u = String(u || ""); return u.split("#")[1] || u.split("?")[1] || ""; }
+
+  /* Android: if the phone closed Talla while the photographer was on Google's page, the answer reopens the app */
+  async function launchAnswer() {
+    if (!android || !N || !N.takeLaunchUrl) return;
+    try {
+      var r = await N.takeLaunchUrl();
+      if (!r || !r.url) return;
+      var res = window.TallaAuth && window.TallaAuth.consume(answer(r.url), false);
+      if (!res) return;
+      sessionStorage.setItem("talla:authres", JSON.stringify(res));
+      if (res.back) history.replaceState(null, "", location.pathname + res.back);
+      location.reload();
+      await new Promise(function () {}); // the page is reloading
+    } catch (e) {}
+  }
+
+  /* Android back button: close an open sheet, then go back a screen; false lets the app go to the background */
+  function onBack() {
+    var scrim = document.querySelector(".scrim");
+    if (scrim) { scrim.click(); return true; }
+    var h = location.hash || "#/";
+    if (/\/g\.html$/.test(location.pathname)) { location.href = "index.html#/"; return true; }
+    if (h !== "#/" && h !== "#" && history.length > 1) { history.back(); return true; }
+    return false;
+  }
+
+  /* the phone version of TallaAuth.signIn: Google's page opens in the system sheet and comes back here */
   function patchAuth() {
     var AU = window.TallaAuth;
     if (!AU || !N) return;
     AU.signIn = async function (opts) {
-      var url = AU.authUrl(opts, "ios.");
+      var url = AU.authUrl(opts, android ? "android." : "ios.");
       var res;
       try {
         var r = await N.auth({ url: url, scheme: "talla" });
-        res = AU.consume(String(r.url || "").split("#")[1] || "", false) || { ok: false, error: "state" };
+        res = AU.consume(answer(r.url), false) || { ok: false, error: "state" };
       } catch (e) {
         if (String(e && (e.code || e.message)).indexOf("cancel") >= 0) return; // they closed the sheet: stay where they were
         res = { ok: false, error: "network" };
@@ -88,7 +120,7 @@
   /* links: our own pages and the web open in in-app Safari; demo guest pages open inside the app */
   function openUrl(href) {
     var u = new URL(href, PUBLIC);
-    if (/^capacitor:|^talla:/.test(u.protocol)) return false;
+    if (/^capacitor:|^talla:/.test(u.protocol) || u.origin === location.origin) return false;
     N.openUrl({ url: u.href }).catch(function () {});
     return true;
   }
@@ -108,7 +140,7 @@
     }, true);
   }
 
-  /* navigator.share → the iOS share sheet (it has Save Image, AirDrop, WhatsApp...) */
+  /* navigator.share → the phone's share sheet (iPhone: Save Image, AirDrop, WhatsApp...; Android: WhatsApp, Drive, Gallery...) */
   function blobToB64(b) {
     return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(String(r.result).split(",")[1] || ""); }; r.onerror = rej; r.readAsDataURL(b); });
   }
@@ -144,11 +176,14 @@
     document.documentElement.classList.add("native");
     C.REDIRECT_URI = PUBLIC;
     patchAuth(); patchLinks(); patchShare();
-    ready = Promise.all([store.load().catch(function () {}), shotMode()]).then(function (x) { return x[1]; });
+    ready = launchAnswer().then(function () { return Promise.all([store.load().catch(function () {}), shotMode()]); }).then(function (x) { return x[1]; });
   }
 
   window.TallaApp = {
     native: native,
+    platform: platform,
+    android: android,
+    onBack: onBack,
     publicBase: PUBLIC,
     store: store,
     apple: apple,

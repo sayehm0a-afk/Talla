@@ -1,0 +1,29 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0D1022">
+<title>طلّة · Talla</title>
+<!-- Android app sign-in: Google sent the photographer here; this hands Google's answer back to the Talla app.
+     The answer never leaves the phone: it goes from this page straight into the app. -->
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0D1022;color:#ecebe6;font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:32px 24px;text-align:center}
+img{width:84px;height:84px;border-radius:22px}h1{margin:0;font-size:22px;color:#D4AF37}p{margin:0;color:#b9b7c4;max-width:340px}
+a.btn{display:block;width:100%;max-width:340px;padding:16px;border-radius:16px;background:#D4AF37;color:#0D1022;font-weight:700;text-decoration:none;font-size:17px}
+a.alt{color:#D4AF37;font-size:14px}</style></head><body><main>
+<img src="img/icon-180.png" alt="">
+<h1>ارجع لطلّة · Back to Talla</h1>
+<p>اضغط الزر لإكمال الدخول في التطبيق.<br>Tap the button to finish signing in in the app.</p>
+<a class="btn" id="go" href="#">افتح طلّة · Open Talla</a>
+<a class="alt" id="alt" href="#">إذا ما فتح التطبيق · If the app didn't open</a>
+</main>
+<script>
+(function () {
+  var h = location.hash.replace(/^#/, "");
+  if (!/(^|&)(access_token|error)=/.test(h) || !/(^|&)state=android\./.test(h)) { location.replace("./"); return; }
+  var intent = "intent://oauth?" + h + "#Intent;scheme=talla;package=com.tallaphoto.app;end";
+  var plain = "talla://oauth?" + h;
+  document.getElementById("go").href = intent;
+  document.getElementById("alt").href = plain;
+  history.replaceState(null, "", location.pathname); // keep Google's answer out of the address bar and history
+  location.href = intent;
+})();
+</script>
+</body></html>
