@@ -1,0 +1,709 @@
+--------- beginning of main
+12-16 06:56:47.014  2693  2764 I chromium: [1216/065647.009928:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-16 06:56:47.018  2693  2764 I chromium: [1216/065647.018265:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-16 06:56:47.950  2693  2789 W chromium: [WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-16 06:56:48.439  2693  2693 D Capacitor: Starting BridgeActivity
+12-16 06:56:48.479  2693  2693 D Capacitor: Registering plugin instance: CapacitorCookies
+12-16 06:56:48.484  2693  2693 D Capacitor: Registering plugin instance: WebView
+12-16 06:56:48.485  2693  2693 D Capacitor: Registering plugin instance: CapacitorHttp
+12-16 06:56:48.492  2693  2693 D Capacitor: Registering plugin instance: SystemBars
+12-16 06:56:48.498  2693  2693 D Capacitor: Registering plugin instance: TallaNative
+12-16 06:56:48.618  2693  2693 W Capacitor: Unable to read file at path public/plugins
+12-16 06:56:48.666  2693  2693 D Capacitor: Loading app at https://localhost
+12-16 06:56:48.775  2693  2693 D Capacitor: App started
+12-16 06:56:48.800  2693  2693 D Capacitor: App resumed
+12-16 06:56:48.882  2693  2789 D Capacitor: Handling local request: https://localhost/
+12-16 06:56:49.618  2819  2863 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-16 06:56:49.620  2819  2863 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+12-16 06:56:49.767  2693  2810 D Capacitor: Handling local request: https://localhost/fonts/web/reem-ar-600.woff2
+12-16 06:56:49.768  2693  2799 D Capacitor: Handling local request: https://localhost/styles.css?v=202612141838
+12-16 06:56:49.770  2693  2790 D Capacitor: Handling local request: https://localhost/fonts/web/plex-ar-400.woff2
+12-16 06:56:49.772  2693  2815 D Capacitor: Handling local request: https://localhost/lib/capacitor.js
+12-16 06:56:49.788  2693  2812 D Capacitor: Handling local request: https://localhost/js/config.js?v=202612141838
+12-16 06:56:49.868  2819  2863 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-16 06:56:50.085  2693  2799 D Capacitor: Handling local request: https://localhost/js/i18n.js?v=202612141838
+12-16 06:56:50.086  2693  2815 D Capacitor: Handling local request: https://localhost/js/icons.js?v=202612141838
+12-16 06:56:50.086  2693  2815 D Capacitor: Handling local request: https://localhost/lib/qrcode.js?v=202612141838
+12-16 06:56:50.087  2693  2815 D Capacitor: Handling local request: https://localhost/lib/face-api.js?v=202612141838
+12-16 06:56:50.089  2693  2815 D Capacitor: Handling local request: https://localhost/js/face.js?v=202612141838
+12-16 06:56:50.089  2693  2815 D Capacitor: Handling local request: https://localhost/js/img.js?v=202612141838
+12-16 06:56:50.090  2693  2815 D Capacitor: Handling local request: https://localhost/js/poster.js?v=202612141838
+12-16 06:56:50.090  2693  2815 D Capacitor: Handling local request: https://localhost/js/mockdrive.js?v=202612141838
+12-16 06:56:50.090  2693  2815 D Capacitor: Handling local request: https://localhost/js/gdrive.js?v=202612141838
+12-16 06:56:50.091  2693  2799 D Capacitor: Handling local request: https://localhost/js/gauth.js?v=202612141838
+12-16 06:56:50.092  2693  2799 D Capacitor: Handling local request: https://localhost/js/native.js?v=202612141838
+12-16 06:56:50.093  2693  2790 D Capacitor: Handling local request: https://localhost/js/cloud.js?v=202612141838
+12-16 06:56:50.094  2693  2790 D Capacitor: Handling local request: https://localhost/js/backend.js?v=202612141838
+12-16 06:56:50.094  2693  2812 D Capacitor: Handling local request: https://localhost/js/app.js?v=202612141838
+12-16 06:56:50.231  2819  2863 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:56:50.308  2819  2863 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:56:50.309  2693  2693 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:56:50.320  2693  2693 V Capacitor: callback: 103962248, pluginId: TallaNative, methodName: addListener, methodData: {"eventName":"subscription"}
+12-16 06:56:50.320  2693  2693 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:56:50.328  2693  2789 D Capacitor: Handling local request: https://localhost/img/icon.svg
+12-16 06:56:50.329  2693  2693 V Capacitor: callback: 103962249, pluginId: TallaNative, methodName: takeLaunchUrl, methodData: {}
+12-16 06:56:50.332  2693  2693 I Capacitor/Console: File:  - Line 334 - Msg: {"url":""}
+12-16 06:56:50.332  2693  2693 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:56:50.332  2693  2693 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:56:50.332  2693  2693 V Capacitor: callback: 103962250, pluginId: TallaNative, methodName: products, methodData: {"ids":["com.tallaphoto.app.monthly","com.tallaphoto.app.yearly"]}
+12-16 06:56:50.332  2693  2693 V Capacitor: callback: 103962251, pluginId: TallaNative, methodName: info, methodData: {}
+12-16 06:56:50.360  2693  2849 D Capacitor: Sending plugin error: {"save":false,"callbackId":"103962250","pluginId":"TallaNative","methodName":"products","success":false,"error":{"message":"Google Play is not available","code":"store"}}
+12-16 06:56:50.361  2693  2693 E Capacitor/Console: File:  - Line 331 - Msg: [object Object]
+12-16 06:56:50.361  2693  2693 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:56:50.364  2693  2693 V Capacitor: callback: 103962252, pluginId: TallaNative, methodName: entitlements, methodData: {}
+12-16 06:56:50.376  2693  2693 I Capacitor/Console: File:  - Line 334 - Msg: {"version":"1.0.0","build":"4","shot":"home","shotLang":"ar","platform":"android"}
+12-16 06:56:50.395  2693  2799 D Capacitor: Handling local request: https://localhost/img/wordmark-ar.svg
+12-16 06:56:50.397  2693  2799 D Capacitor: Handling local request: https://localhost/img/wordmark-en.svg
+12-16 06:56:50.397  2693  2790 D Capacitor: Handling local request: https://localhost/img/lockup.svg
+12-16 06:56:50.413  2693  2693 I Capacitor/Console: File:  - Line 334 - Msg: {"active":false,"status":"unavailable"}
+12-16 06:56:50.421  2819  2863 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:56:50.503  2693  2789 D Capacitor: Handling local request: https://localhost/fonts/web/plex-ar-600.woff2
+12-16 06:56:50.504  2693  2790 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-400.woff2
+12-16 06:56:50.516  2693  2789 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-600.woff2
+12-16 06:56:50.537  2693  2789 D Capacitor: Handling local request: https://localhost/img/icon.svg
+12-16 06:56:50.591  1513  2919 W chromium: [1216/065650.590453:WARNING:url_request_context_config.cc(716)] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+12-16 06:56:50.591  1513  2919 W chromium: 
+12-16 06:56:50.990  1513  3000 I chromium: [1216/065650.990042:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-16 06:56:50.990  1513  3000 I chromium: [1216/065650.990404:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-16 06:56:55.368  1513  3387 W chromium: [1216/065655.368376:WARNING:url_request_context_config.cc(716)] Unrecognized Cronet experimental option "enable_telemetry" with params "false
+12-16 06:56:55.368  1513  3387 W chromium: 
+12-16 06:57:18.082  4134  4186 E chromium: [1216/065718.068851:ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+12-16 06:57:18.082  4134  4186 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-16 06:57:18.631  4134  4134 D Capacitor: Starting BridgeActivity
+12-16 06:57:18.673  4134  4134 D Capacitor: Registering plugin instance: CapacitorCookies
+12-16 06:57:18.685  4134  4134 D Capacitor: Registering plugin instance: WebView
+12-16 06:57:18.686  4134  4134 D Capacitor: Registering plugin instance: CapacitorHttp
+12-16 06:57:18.692  4134  4134 D Capacitor: Registering plugin instance: SystemBars
+12-16 06:57:18.698  4134  4134 D Capacitor: Registering plugin instance: TallaNative
+12-16 06:57:18.803  4134  4134 W Capacitor: Unable to read file at path public/plugins
+12-16 06:57:18.852  4134  4134 D Capacitor: Loading app at https://localhost
+12-16 06:57:18.998  4134  4134 D Capacitor: App started
+12-16 06:57:19.010  4134  4134 D Capacitor: App resumed
+12-16 06:57:19.113  4134  4200 D Capacitor: Handling local request: https://localhost/
+12-16 06:57:19.119  4190  4218 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-16 06:57:19.119  4190  4218 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+12-16 06:57:19.742  4134  4200 D Capacitor: Handling local request: https://localhost/fonts/web/plex-ar-400.woff2
+12-16 06:57:19.750  4134  4206 D Capacitor: Handling local request: https://localhost/fonts/web/reem-ar-600.woff2
+12-16 06:57:19.853  4134  4202 D Capacitor: Handling local request: https://localhost/styles.css?v=202612141838
+12-16 06:57:19.869  4134  4209 D Capacitor: Handling local request: https://localhost/lib/capacitor.js
+12-16 06:57:19.951  4134  4207 D Capacitor: Handling local request: https://localhost/js/config.js?v=202612141838
+12-16 06:57:20.101  4190  4218 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-16 06:57:20.129  4134  4201 D Capacitor: Handling local request: https://localhost/js/i18n.js?v=202612141838
+12-16 06:57:20.198  4134  4200 D Capacitor: Handling local request: https://localhost/js/icons.js?v=202612141838
+12-16 06:57:20.200  4134  4200 D Capacitor: Handling local request: https://localhost/lib/qrcode.js?v=202612141838
+12-16 06:57:20.203  4134  4200 D Capacitor: Handling local request: https://localhost/lib/face-api.js?v=202612141838
+12-16 06:57:20.206  4134  4202 D Capacitor: Handling local request: https://localhost/js/img.js?v=202612141838
+12-16 06:57:20.215  4134  4207 D Capacitor: Handling local request: https://localhost/js/gdrive.js?v=202612141838
+12-16 06:57:20.219  4134  4200 D Capacitor: Handling local request: https://localhost/js/mockdrive.js?v=202612141838
+12-16 06:57:20.219  4134  4209 D Capacitor: Handling local request: https://localhost/js/face.js?v=202612141838
+12-16 06:57:20.219  4134  4206 D Capacitor: Handling local request: https://localhost/js/poster.js?v=202612141838
+12-16 06:57:20.220  4134  4201 D Capacitor: Handling local request: https://localhost/js/gauth.js?v=202612141838
+12-16 06:57:20.232  4134  4207 D Capacitor: Handling local request: https://localhost/js/native.js?v=202612141838
+12-16 06:57:20.245  4134  4209 D Capacitor: Handling local request: https://localhost/js/cloud.js?v=202612141838
+12-16 06:57:20.254  4134  4200 D Capacitor: Handling local request: https://localhost/js/backend.js?v=202612141838
+12-16 06:57:20.256  4134  4202 D Capacitor: Handling local request: https://localhost/js/app.js?v=202612141838
+12-16 06:57:20.524  4190  4218 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:57:21.108  4134  4134 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:57:21.116  4190  4218 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:57:21.118  4190  4218 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:57:21.557  4134  4134 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:57:21.571  4134  4200 D Capacitor: Handling local request: https://localhost/img/icon.svg
+12-16 06:57:21.590  4134  4134 V Capacitor: callback: 123696185, pluginId: TallaNative, methodName: addListener, methodData: {"eventName":"subscription"}
+12-16 06:57:21.595  4134  4134 V Capacitor: callback: 123696186, pluginId: TallaNative, methodName: takeLaunchUrl, methodData: {}
+12-16 06:57:21.607  4134  4134 I Capacitor/Console: File:  - Line 334 - Msg: {"url":""}
+12-16 06:57:21.607  4134  4134 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:57:21.607  4134  4134 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:57:21.609  4134  4134 V Capacitor: callback: 123696187, pluginId: TallaNative, methodName: products, methodData: {"ids":["com.tallaphoto.app.monthly","com.tallaphoto.app.yearly"]}
+12-16 06:57:21.609  4134  4134 V Capacitor: callback: 123696188, pluginId: TallaNative, methodName: info, methodData: {}
+12-16 06:57:21.661  4134  4221 D Capacitor: Sending plugin error: {"save":false,"callbackId":"123696187","pluginId":"TallaNative","methodName":"products","success":false,"error":{"message":"Google Play is not available","code":"store"}}
+12-16 06:57:21.671  4134  4134 E Capacitor/Console: File:  - Line 331 - Msg: [object Object]
+12-16 06:57:21.681  4134  4134 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:57:21.681  4134  4134 I Capacitor/Console: File:  - Line 334 - Msg: {"version":"1.0.0","build":"4","shot":"welcome","shotLang":"ar","platform":"android"}
+12-16 06:57:21.681  4134  4134 V Capacitor: callback: 123696189, pluginId: TallaNative, methodName: entitlements, methodData: {}
+12-16 06:57:21.704  4134  4134 I Capacitor/Console: File:  - Line 334 - Msg: {"active":false,"status":"unavailable"}
+12-16 06:57:21.718  4134  4201 D Capacitor: Handling local request: https://localhost/img/wordmark-en.svg
+12-16 06:57:21.718  4134  4201 D Capacitor: Handling local request: https://localhost/img/lockup.svg
+12-16 06:57:21.719  4134  4200 D Capacitor: Handling local request: https://localhost/img/wordmark-ar.svg
+12-16 06:57:21.723  4190  4218 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:57:21.777  4134  4200 D Capacitor: Handling local request: https://localhost/fonts/web/plex-ar-600.woff2
+12-16 06:57:21.777  4134  4200 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-400.woff2
+12-16 06:57:21.799  4134  4200 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-600.woff2
+12-16 06:57:37.872  4683  4704 E chromium: [ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+12-16 06:57:37.872  4683  4704 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-16 06:57:37.936  4683  4710 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.tallaphoto.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-16 06:57:37.936  4683  4710 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-16 06:57:37.936  4683  4710 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.tallaphoto.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-16 06:57:37.936  4683  4710 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-16 06:57:38.036  4683  4683 D Capacitor: Starting BridgeActivity
+12-16 06:57:38.058  4683  4683 D Capacitor: Registering plugin instance: CapacitorCookies
+12-16 06:57:38.064  4683  4683 D Capacitor: Registering plugin instance: WebView
+12-16 06:57:38.067  4683  4683 D Capacitor: Registering plugin instance: CapacitorHttp
+12-16 06:57:38.070  4683  4683 D Capacitor: Registering plugin instance: SystemBars
+12-16 06:57:38.071  4683  4683 D Capacitor: Registering plugin instance: TallaNative
+12-16 06:57:38.126  4683  4683 W Capacitor: Unable to read file at path public/plugins
+12-16 06:57:38.139  4683  4683 D Capacitor: Loading app at https://localhost
+12-16 06:57:38.190  4683  4683 D Capacitor: App started
+12-16 06:57:38.202  4707  4731 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-16 06:57:38.202  4707  4731 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+12-16 06:57:38.203  4683  4683 D Capacitor: App resumed
+12-16 06:57:38.230  4683  4723 D Capacitor: Handling local request: https://localhost/
+12-16 06:57:38.342  4683  4726 D Capacitor: Handling local request: https://localhost/fonts/web/plex-ar-400.woff2
+12-16 06:57:38.348  4683  4709 D Capacitor: Handling local request: https://localhost/fonts/web/reem-ar-600.woff2
+12-16 06:57:38.352  4683  4717 D Capacitor: Handling local request: https://localhost/styles.css?v=202612141838
+12-16 06:57:38.372  4683  4723 D Capacitor: Handling local request: https://localhost/lib/capacitor.js
+12-16 06:57:38.404  4683  4727 D Capacitor: Handling local request: https://localhost/js/config.js?v=202612141838
+12-16 06:57:38.567  4707  4731 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-16 06:57:38.668  4683  4710 D Capacitor: Handling local request: https://localhost/js/i18n.js?v=202612141838
+12-16 06:57:38.793  4683  4723 D Capacitor: Handling local request: https://localhost/js/icons.js?v=202612141838
+12-16 06:57:38.793  4683  4723 D Capacitor: Handling local request: https://localhost/lib/qrcode.js?v=202612141838
+12-16 06:57:38.793  4683  4723 D Capacitor: Handling local request: https://localhost/lib/face-api.js?v=202612141838
+12-16 06:57:38.793  4683  4723 D Capacitor: Handling local request: https://localhost/js/face.js?v=202612141838
+12-16 06:57:38.794  4683  4723 D Capacitor: Handling local request: https://localhost/js/img.js?v=202612141838
+12-16 06:57:38.794  4683  4723 D Capacitor: Handling local request: https://localhost/js/poster.js?v=202612141838
+12-16 06:57:38.794  4683  4723 D Capacitor: Handling local request: https://localhost/js/mockdrive.js?v=202612141838
+12-16 06:57:38.794  4683  4723 D Capacitor: Handling local request: https://localhost/js/gdrive.js?v=202612141838
+12-16 06:57:38.794  4683  4723 D Capacitor: Handling local request: https://localhost/js/gauth.js?v=202612141838
+12-16 06:57:38.794  4683  4723 D Capacitor: Handling local request: https://localhost/js/native.js?v=202612141838
+12-16 06:57:38.795  4683  4717 D Capacitor: Handling local request: https://localhost/js/cloud.js?v=202612141838
+12-16 06:57:38.795  4683  4717 D Capacitor: Handling local request: https://localhost/js/backend.js?v=202612141838
+12-16 06:57:38.795  4683  4717 D Capacitor: Handling local request: https://localhost/js/app.js?v=202612141838
+12-16 06:57:38.866  4707  4731 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:57:39.083  4707  4731 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:57:39.084  4683  4683 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:57:39.084  4683  4683 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:57:39.087  4683  4683 V Capacitor: callback: 18112054, pluginId: TallaNative, methodName: addListener, methodData: {"eventName":"subscription"}
+12-16 06:57:39.087  4683  4683 V Capacitor: callback: 18112055, pluginId: TallaNative, methodName: takeLaunchUrl, methodData: {}
+12-16 06:57:39.090  4683  4709 D Capacitor: Handling local request: https://localhost/img/icon.svg
+12-16 06:57:39.094  4683  4683 I Capacitor/Console: File:  - Line 334 - Msg: {"url":""}
+12-16 06:57:39.095  4683  4683 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:57:39.095  4683  4683 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:57:39.095  4683  4683 V Capacitor: callback: 18112056, pluginId: TallaNative, methodName: products, methodData: {"ids":["com.tallaphoto.app.monthly","com.tallaphoto.app.yearly"]}
+12-16 06:57:39.096  4683  4683 V Capacitor: callback: 18112057, pluginId: TallaNative, methodName: info, methodData: {}
+12-16 06:57:39.104  4683  4741 D Capacitor: Sending plugin error: {"save":false,"callbackId":"18112056","pluginId":"TallaNative","methodName":"products","success":false,"error":{"message":"Google Play is not available","code":"store"}}
+12-16 06:57:39.107  4683  4683 E Capacitor/Console: File:  - Line 331 - Msg: [object Object]
+12-16 06:57:39.115  4683  4683 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:57:39.115  4683  4683 I Capacitor/Console: File:  - Line 334 - Msg: {"version":"1.0.0","build":"4","shot":"home","shotLang":"ar","platform":"android"}
+12-16 06:57:39.115  4683  4683 V Capacitor: callback: 18112058, pluginId: TallaNative, methodName: entitlements, methodData: {}
+12-16 06:57:39.121  4683  4683 I Capacitor/Console: File:  - Line 334 - Msg: {"active":false,"status":"unavailable"}
+12-16 06:57:39.125  4683  4710 D Capacitor: Handling local request: https://localhost/img/wordmark-ar.svg
+12-16 06:57:39.125  4683  4710 D Capacitor: Handling local request: https://localhost/img/wordmark-en.svg
+12-16 06:57:39.127  4683  4717 D Capacitor: Handling local request: https://localhost/img/lockup.svg
+12-16 06:57:39.139  4707  4731 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:57:39.208  4683  4709 D Capacitor: Handling local request: https://localhost/img/icon.svg
+12-16 06:57:39.213  4683  4710 D Capacitor: Handling local request: https://localhost/fonts/web/plex-ar-600.woff2
+12-16 06:57:39.227  4683  4709 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-400.woff2
+12-16 06:57:39.227  4683  4709 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-600.woff2
+12-16 06:57:59.435  4840  4872 E chromium: [1216/065759.431858:ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+12-16 06:57:59.436  4840  4872 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-16 06:57:59.613  4840  4840 D Capacitor: Starting BridgeActivity
+12-16 06:57:59.623  4840  4840 D Capacitor: Registering plugin instance: CapacitorCookies
+12-16 06:57:59.628  4840  4840 D Capacitor: Registering plugin instance: WebView
+12-16 06:57:59.628  4840  4840 D Capacitor: Registering plugin instance: CapacitorHttp
+12-16 06:57:59.629  4840  4840 D Capacitor: Registering plugin instance: SystemBars
+12-16 06:57:59.635  4840  4840 D Capacitor: Registering plugin instance: TallaNative
+12-16 06:57:59.689  4840  4840 W Capacitor: Unable to read file at path public/plugins
+12-16 06:57:59.706  4840  4840 D Capacitor: Loading app at https://localhost
+12-16 06:57:59.760  4878  4902 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-16 06:57:59.763  4878  4902 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+12-16 06:57:59.773  4840  4840 D Capacitor: App started
+12-16 06:57:59.779  4840  4840 D Capacitor: App resumed
+12-16 06:57:59.835  4840  4877 D Capacitor: Handling local request: https://localhost/
+12-16 06:57:59.860  4840  4880 D Capacitor: Handling local request: https://localhost/fonts/web/plex-ar-400.woff2
+12-16 06:57:59.862  4840  4879 D Capacitor: Handling local request: https://localhost/fonts/web/reem-ar-600.woff2
+12-16 06:57:59.863  4840  4877 D Capacitor: Handling local request: https://localhost/styles.css?v=202612141838
+12-16 06:57:59.864  4840  4892 D Capacitor: Handling local request: https://localhost/lib/capacitor.js
+12-16 06:57:59.865  4840  4893 D Capacitor: Handling local request: https://localhost/js/config.js?v=202612141838
+12-16 06:57:59.900  4840  4876 D Capacitor: Handling local request: https://localhost/js/i18n.js?v=202612141838
+12-16 06:57:59.970  4878  4902 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-16 06:58:00.266  4840  4892 D Capacitor: Handling local request: https://localhost/js/icons.js?v=202612141838
+12-16 06:58:00.266  4840  4892 D Capacitor: Handling local request: https://localhost/lib/qrcode.js?v=202612141838
+12-16 06:58:00.267  4840  4879 D Capacitor: Handling local request: https://localhost/lib/face-api.js?v=202612141838
+12-16 06:58:00.267  4840  4893 D Capacitor: Handling local request: https://localhost/js/img.js?v=202612141838
+12-16 06:58:00.267  4840  4879 D Capacitor: Handling local request: https://localhost/js/poster.js?v=202612141838
+12-16 06:58:00.267  4840  4893 D Capacitor: Handling local request: https://localhost/js/mockdrive.js?v=202612141838
+12-16 06:58:00.267  4840  4879 D Capacitor: Handling local request: https://localhost/js/gdrive.js?v=202612141838
+12-16 06:58:00.267  4840  4879 D Capacitor: Handling local request: https://localhost/js/gauth.js?v=202612141838
+12-16 06:58:00.267  4840  4892 D Capacitor: Handling local request: https://localhost/js/face.js?v=202612141838
+12-16 06:58:00.268  4840  4892 D Capacitor: Handling local request: https://localhost/js/native.js?v=202612141838
+12-16 06:58:00.268  4840  4892 D Capacitor: Handling local request: https://localhost/js/cloud.js?v=202612141838
+12-16 06:58:00.268  4840  4892 D Capacitor: Handling local request: https://localhost/js/app.js?v=202612141838
+12-16 06:58:00.269  4840  4879 D Capacitor: Handling local request: https://localhost/js/backend.js?v=202612141838
+12-16 06:58:00.455  4878  4902 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:58:00.666  4840  4840 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:58:00.669  4840  4840 V Capacitor: callback: 50533120, pluginId: TallaNative, methodName: addListener, methodData: {"eventName":"subscription"}
+12-16 06:58:00.673  4840  4840 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:58:00.674  4878  4902 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:58:00.675  4840  4840 V Capacitor: callback: 50533121, pluginId: TallaNative, methodName: takeLaunchUrl, methodData: {}
+12-16 06:58:00.685  4840  4840 I Capacitor/Console: File:  - Line 334 - Msg: {"url":""}
+12-16 06:58:00.687  4840  4840 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:58:00.687  4840  4840 V Capacitor: callback: 50533122, pluginId: TallaNative, methodName: products, methodData: {"ids":["com.tallaphoto.app.monthly","com.tallaphoto.app.yearly"]}
+12-16 06:58:00.687  4878  4902 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:58:00.688  4840  4840 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:58:00.689  4840  4840 V Capacitor: callback: 50533123, pluginId: TallaNative, methodName: info, methodData: {}
+12-16 06:58:00.704  4840  4876 D Capacitor: Handling local request: https://localhost/img/icon.svg
+12-16 06:58:00.724  4840  4905 D Capacitor: Sending plugin error: {"save":false,"callbackId":"50533122","pluginId":"TallaNative","methodName":"products","success":false,"error":{"message":"Google Play is not available","code":"store"}}
+12-16 06:58:00.729  4840  4840 E Capacitor/Console: File:  - Line 331 - Msg: [object Object]
+12-16 06:58:00.731  4840  4840 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:58:00.731  4840  4840 V Capacitor: callback: 50533124, pluginId: TallaNative, methodName: entitlements, methodData: {}
+12-16 06:58:00.735  4840  4840 I Capacitor/Console: File:  - Line 334 - Msg: {"version":"1.0.0","build":"4","shot":"event","shotLang":"ar","platform":"android"}
+12-16 06:58:00.750  4840  4840 I Capacitor/Console: File:  - Line 334 - Msg: {"active":false,"status":"unavailable"}
+12-16 06:58:00.759  4840  4877 D Capacitor: Handling local request: https://localhost/img/wordmark-ar.svg
+12-16 06:58:00.760  4840  4877 D Capacitor: Handling local request: https://localhost/img/wordmark-en.svg
+12-16 06:58:00.761  4878  4902 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:58:00.764  4840  4880 D Capacitor: Handling local request: https://localhost/img/lockup.svg
+12-16 06:58:00.931  4840  4892 D Capacitor: Handling local request: https://localhost/fonts/web/plex-ar-600.woff2
+12-16 06:58:00.932  4840  4892 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-400.woff2
+12-16 06:58:00.935  4840  4879 D Capacitor: Handling local request: https://localhost/fonts/web/plex-ar-500.woff2
+12-16 06:58:00.938  4840  4879 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-700.woff2
+12-16 06:58:00.946  4840  4876 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-600.woff2
+12-16 06:58:01.124  4840  4876 D Capacitor: Handling local request: https://localhost/img/icon.svg
+12-16 06:58:19.543  4989  5010 E chromium: [1216/065819.543656:ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+12-16 06:58:19.544  4989  5010 I chromium: [1216/065819.544836:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-16 06:58:19.642  4989  4989 D Capacitor: Starting BridgeActivity
+12-16 06:58:19.651  4989  4989 D Capacitor: Registering plugin instance: CapacitorCookies
+12-16 06:58:19.653  4989  4989 D Capacitor: Registering plugin instance: WebView
+12-16 06:58:19.654  4989  4989 D Capacitor: Registering plugin instance: CapacitorHttp
+12-16 06:58:19.655  4989  4989 D Capacitor: Registering plugin instance: SystemBars
+12-16 06:58:19.656  4989  4989 D Capacitor: Registering plugin instance: TallaNative
+12-16 06:58:19.686  4989  4989 W Capacitor: Unable to read file at path public/plugins
+12-16 06:58:19.697  4989  4989 D Capacitor: Loading app at https://localhost
+12-16 06:58:19.722  4989  4989 D Capacitor: App started
+12-16 06:58:19.724  4989  4989 D Capacitor: App resumed
+12-16 06:58:19.737  4989  5014 D Capacitor: Handling local request: https://localhost/
+12-16 06:58:19.776  5018  5040 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-16 06:58:19.777  5018  5040 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+12-16 06:58:19.967  4989  5014 D Capacitor: Handling local request: https://localhost/fonts/web/plex-ar-400.woff2
+12-16 06:58:19.982  4989  5019 D Capacitor: Handling local request: https://localhost/fonts/web/reem-ar-600.woff2
+12-16 06:58:20.016  4989  5021 D Capacitor: Handling local request: https://localhost/styles.css?v=202612141838
+12-16 06:58:20.024  4989  5023 D Capacitor: Handling local request: https://localhost/lib/capacitor.js
+12-16 06:58:20.029  4989  5015 D Capacitor: Handling local request: https://localhost/js/config.js?v=202612141838
+12-16 06:58:20.035  4989  5020 D Capacitor: Handling local request: https://localhost/js/i18n.js?v=202612141838
+12-16 06:58:20.091  5018  5040 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-16 06:58:20.192  4989  5020 D Capacitor: Handling local request: https://localhost/js/icons.js?v=202612141838
+12-16 06:58:20.193  4989  5020 D Capacitor: Handling local request: https://localhost/js/face.js?v=202612141838
+12-16 06:58:20.194  4989  5015 D Capacitor: Handling local request: https://localhost/lib/qrcode.js?v=202612141838
+12-16 06:58:20.194  4989  5015 D Capacitor: Handling local request: https://localhost/js/img.js?v=202612141838
+12-16 06:58:20.194  4989  5014 D Capacitor: Handling local request: https://localhost/js/mockdrive.js?v=202612141838
+12-16 06:58:20.195  4989  5014 D Capacitor: Handling local request: https://localhost/js/gdrive.js?v=202612141838
+12-16 06:58:20.195  4989  5014 D Capacitor: Handling local request: https://localhost/js/gauth.js?v=202612141838
+12-16 06:58:20.195  4989  5014 D Capacitor: Handling local request: https://localhost/js/native.js?v=202612141838
+12-16 06:58:20.195  4989  5014 D Capacitor: Handling local request: https://localhost/js/cloud.js?v=202612141838
+12-16 06:58:20.195  4989  5014 D Capacitor: Handling local request: https://localhost/js/backend.js?v=202612141838
+12-16 06:58:20.195  4989  5014 D Capacitor: Handling local request: https://localhost/js/app.js?v=202612141838
+12-16 06:58:20.199  4989  5023 D Capacitor: Handling local request: https://localhost/lib/face-api.js?v=202612141838
+12-16 06:58:20.199  4989  5020 D Capacitor: Handling local request: https://localhost/js/poster.js?v=202612141838
+12-16 06:58:20.255  5018  5040 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:58:20.311  4989  4989 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:58:20.313  4989  4989 V Capacitor: callback: 59257069, pluginId: TallaNative, methodName: addListener, methodData: {"eventName":"subscription"}
+12-16 06:58:20.313  4989  4989 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:58:20.313  4989  4989 V Capacitor: callback: 59257070, pluginId: TallaNative, methodName: takeLaunchUrl, methodData: {}
+12-16 06:58:20.316  5018  5040 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:58:20.321  4989  5014 D Capacitor: Handling local request: https://localhost/img/icon.svg
+12-16 06:58:20.322  4989  4989 I Capacitor/Console: File:  - Line 334 - Msg: {"url":""}
+12-16 06:58:20.323  4989  4989 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:58:20.323  4989  4989 V Capacitor: callback: 59257071, pluginId: TallaNative, methodName: products, methodData: {"ids":["com.tallaphoto.app.monthly","com.tallaphoto.app.yearly"]}
+12-16 06:58:20.326  4989  4989 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:58:20.326  4989  4989 V Capacitor: callback: 59257072, pluginId: TallaNative, methodName: info, methodData: {}
+12-16 06:58:20.337  4989  5043 D Capacitor: Sending plugin error: {"save":false,"callbackId":"59257071","pluginId":"TallaNative","methodName":"products","success":false,"error":{"message":"Google Play is not available","code":"store"}}
+12-16 06:58:20.340  4989  4989 E Capacitor/Console: File:  - Line 331 - Msg: [object Object]
+12-16 06:58:20.340  4989  4989 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:58:20.341  4989  4989 V Capacitor: callback: 59257073, pluginId: TallaNative, methodName: entitlements, methodData: {}
+12-16 06:58:20.343  4989  4989 I Capacitor/Console: File:  - Line 334 - Msg: {"version":"1.0.0","build":"4","shot":"poster","shotLang":"ar","platform":"android"}
+12-16 06:58:20.349  4989  4989 I Capacitor/Console: File:  - Line 334 - Msg: {"active":false,"status":"unavailable"}
+12-16 06:58:20.350  4989  5014 D Capacitor: Handling local request: https://localhost/img/wordmark-ar.svg
+12-16 06:58:20.350  4989  5014 D Capacitor: Handling local request: https://localhost/img/wordmark-en.svg
+12-16 06:58:20.350  4989  5015 D Capacitor: Handling local request: https://localhost/img/lockup.svg
+12-16 06:58:20.353  5018  5040 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:58:20.424  4989  5014 D Capacitor: Handling local request: https://localhost/img/icon.svg
+12-16 06:58:20.435  4989  5014 D Capacitor: Handling local request: https://localhost/fonts/web/plex-ar-600.woff2
+12-16 06:58:20.437  4989  5014 D Capacitor: Handling local request: https://localhost/fonts/IBMPlexSansArabic-SemiBold.ttf
+12-16 06:58:20.437  4989  5019 D Capacitor: Handling local request: https://localhost/fonts/web/plex-ar-500.woff2
+12-16 06:58:20.438  4989  5023 D Capacitor: Handling local request: https://localhost/fonts/IBMPlexSansArabic-Bold.ttf
+12-16 06:58:20.438  4989  5021 D Capacitor: Handling local request: https://localhost/fonts/IBMPlexSansArabic-Regular.ttf
+12-16 06:58:20.439  4989  5020 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-400.woff2
+12-16 06:58:20.439  4989  5023 D Capacitor: Handling local request: https://localhost/fonts/PlayfairDisplay-VF.ttf
+12-16 06:58:20.439  4989  5019 D Capacitor: Handling local request: https://localhost/fonts/PlayfairDisplay-Italic-VF.ttf
+12-16 06:58:20.459  4989  5015 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-500.woff2
+12-16 06:58:20.460  4989  5019 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-600.woff2
+12-16 06:58:40.244  5113  5136 E chromium: [1216/065840.244289:ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+12-16 06:58:40.244  5113  5136 I chromium: [1216/065840.244934:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-16 06:58:40.324  5113  5113 D Capacitor: Starting BridgeActivity
+12-16 06:58:40.332  5113  5113 D Capacitor: Registering plugin instance: CapacitorCookies
+12-16 06:58:40.334  5113  5113 D Capacitor: Registering plugin instance: WebView
+12-16 06:58:40.335  5113  5113 D Capacitor: Registering plugin instance: CapacitorHttp
+12-16 06:58:40.336  5113  5113 D Capacitor: Registering plugin instance: SystemBars
+12-16 06:58:40.337  5113  5113 D Capacitor: Registering plugin instance: TallaNative
+12-16 06:58:40.367  5113  5113 W Capacitor: Unable to read file at path public/plugins
+12-16 06:58:40.381  5113  5113 D Capacitor: Loading app at https://localhost
+12-16 06:58:40.403  5113  5113 D Capacitor: App started
+12-16 06:58:40.407  5113  5113 D Capacitor: App resumed
+12-16 06:58:40.413  5142  5160 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-16 06:58:40.415  5142  5160 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+12-16 06:58:40.447  5113  5140 D Capacitor: Handling local request: https://localhost/
+12-16 06:58:40.644  5113  5141 D Capacitor: Handling local request: https://localhost/fonts/web/plex-ar-400.woff2
+12-16 06:58:40.647  5113  5159 D Capacitor: Handling local request: https://localhost/fonts/web/reem-ar-600.woff2
+12-16 06:58:40.684  5113  5157 D Capacitor: Handling local request: https://localhost/styles.css?v=202612141838
+12-16 06:58:40.685  5113  5140 D Capacitor: Handling local request: https://localhost/lib/capacitor.js
+12-16 06:58:40.722  5113  5143 D Capacitor: Handling local request: https://localhost/js/config.js?v=202612141838
+12-16 06:58:40.723  5113  5148 D Capacitor: Handling local request: https://localhost/js/i18n.js?v=202612141838
+12-16 06:58:40.757  5142  5160 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-16 06:58:40.907  5113  5157 D Capacitor: Handling local request: https://localhost/js/icons.js?v=202612141838
+12-16 06:58:40.907  5113  5140 D Capacitor: Handling local request: https://localhost/js/face.js?v=202612141838
+12-16 06:58:40.907  5113  5143 D Capacitor: Handling local request: https://localhost/js/img.js?v=202612141838
+12-16 06:58:40.908  5113  5143 D Capacitor: Handling local request: https://localhost/js/gauth.js?v=202612141838
+12-16 06:58:40.909  5113  5143 D Capacitor: Handling local request: https://localhost/js/native.js?v=202612141838
+12-16 06:58:40.909  5113  5143 D Capacitor: Handling local request: https://localhost/js/cloud.js?v=202612141838
+12-16 06:58:40.909  5113  5143 D Capacitor: Handling local request: https://localhost/js/backend.js?v=202612141838
+12-16 06:58:40.909  5113  5143 D Capacitor: Handling local request: https://localhost/js/app.js?v=202612141838
+12-16 06:58:40.910  5113  5140 D Capacitor: Handling local request: https://localhost/js/poster.js?v=202612141838
+12-16 06:58:40.915  5113  5159 D Capacitor: Handling local request: https://localhost/lib/qrcode.js?v=202612141838
+12-16 06:58:40.916  5113  5148 D Capacitor: Handling local request: https://localhost/js/mockdrive.js?v=202612141838
+12-16 06:58:40.916  5113  5141 D Capacitor: Handling local request: https://localhost/lib/face-api.js?v=202612141838
+12-16 06:58:40.917  5113  5157 D Capacitor: Handling local request: https://localhost/js/gdrive.js?v=202612141838
+12-16 06:58:40.964  5142  5160 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:58:41.022  5113  5113 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:58:41.023  5113  5113 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:58:41.024  5113  5113 V Capacitor: callback: 43489579, pluginId: TallaNative, methodName: addListener, methodData: {"eventName":"subscription"}
+12-16 06:58:41.025  5113  5113 V Capacitor: callback: 43489580, pluginId: TallaNative, methodName: takeLaunchUrl, methodData: {}
+12-16 06:58:41.026  5142  5160 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:58:41.029  5113  5140 D Capacitor: Handling local request: https://localhost/img/icon.svg
+12-16 06:58:41.031  5113  5113 I Capacitor/Console: File:  - Line 334 - Msg: {"url":""}
+12-16 06:58:41.032  5113  5113 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:58:41.032  5113  5113 V Capacitor: callback: 43489581, pluginId: TallaNative, methodName: products, methodData: {"ids":["com.tallaphoto.app.monthly","com.tallaphoto.app.yearly"]}
+12-16 06:58:41.032  5113  5113 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:58:41.032  5113  5113 V Capacitor: callback: 43489582, pluginId: TallaNative, methodName: info, methodData: {}
+12-16 06:58:41.040  5113  5169 D Capacitor: Sending plugin error: {"save":false,"callbackId":"43489581","pluginId":"TallaNative","methodName":"products","success":false,"error":{"message":"Google Play is not available","code":"store"}}
+12-16 06:58:41.041  5113  5113 E Capacitor/Console: File:  - Line 331 - Msg: [object Object]
+12-16 06:58:41.041  5113  5113 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:58:41.041  5113  5113 V Capacitor: callback: 43489583, pluginId: TallaNative, methodName: entitlements, methodData: {}
+12-16 06:58:41.043  5113  5113 I Capacitor/Console: File:  - Line 334 - Msg: {"version":"1.0.0","build":"4","shot":"plans","shotLang":"ar","platform":"android"}
+12-16 06:58:41.047  5113  5113 I Capacitor/Console: File:  - Line 334 - Msg: {"active":false,"status":"unavailable"}
+12-16 06:58:41.048  5113  5140 D Capacitor: Handling local request: https://localhost/img/wordmark-ar.svg
+12-16 06:58:41.048  5113  5140 D Capacitor: Handling local request: https://localhost/img/wordmark-en.svg
+12-16 06:58:41.050  5113  5140 D Capacitor: Handling local request: https://localhost/img/lockup.svg
+12-16 06:58:41.053  5142  5160 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:58:41.065  5113  5140 D Capacitor: Handling local request: https://localhost/img/icon.svg
+12-16 06:58:41.072  5113  5140 D Capacitor: Handling local request: https://localhost/fonts/web/plex-ar-600.woff2
+12-16 06:58:41.074  5113  5140 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-700.woff2
+12-16 06:58:41.078  5113  5140 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-400.woff2
+12-16 06:58:41.079  5113  5141 D Capacitor: Handling local request: https://localhost/fonts/web/plex-ar-700.woff2
+12-16 06:58:41.083  5113  5141 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-600.woff2
+12-16 06:59:00.418  5235  5256 E chromium: [1216/065900.418419:ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+12-16 06:59:00.418  5235  5256 I chromium: [1216/065900.418680:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-16 06:59:00.487  5235  5267 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.tallaphoto.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-16 06:59:00.487  5235  5267 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-16 06:59:00.487  5235  5267 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.tallaphoto.app/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+12-16 06:59:00.487  5235  5267 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-16 06:59:00.520  5235  5235 D Capacitor: Starting BridgeActivity
+12-16 06:59:00.530  5235  5235 D Capacitor: Registering plugin instance: CapacitorCookies
+12-16 06:59:00.533  5235  5235 D Capacitor: Registering plugin instance: WebView
+12-16 06:59:00.533  5235  5235 D Capacitor: Registering plugin instance: CapacitorHttp
+12-16 06:59:00.535  5235  5235 D Capacitor: Registering plugin instance: SystemBars
+12-16 06:59:00.536  5235  5235 D Capacitor: Registering plugin instance: TallaNative
+12-16 06:59:00.566  5235  5235 W Capacitor: Unable to read file at path public/plugins
+12-16 06:59:00.579  5235  5235 D Capacitor: Loading app at https://localhost
+12-16 06:59:00.605  5235  5235 D Capacitor: App started
+12-16 06:59:00.608  5235  5235 D Capacitor: App resumed
+12-16 06:59:00.613  5270  5286 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-16 06:59:00.613  5270  5286 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+12-16 06:59:00.645  5235  5260 D Capacitor: Handling local request: https://localhost/
+12-16 06:59:00.840  5235  5260 D Capacitor: Handling local request: https://localhost/fonts/web/plex-ar-400.woff2
+12-16 06:59:00.855  5235  5266 D Capacitor: Handling local request: https://localhost/fonts/web/reem-ar-600.woff2
+12-16 06:59:00.856  5235  5263 D Capacitor: Handling local request: https://localhost/styles.css?v=202612141838
+12-16 06:59:00.856  5235  5267 D Capacitor: Handling local request: https://localhost/lib/capacitor.js
+12-16 06:59:00.857  5235  5261 D Capacitor: Handling local request: https://localhost/js/config.js?v=202612141838
+12-16 06:59:00.858  5235  5262 D Capacitor: Handling local request: https://localhost/js/i18n.js?v=202612141838
+12-16 06:59:00.920  5270  5286 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-16 06:59:01.063  5235  5260 D Capacitor: Handling local request: https://localhost/js/icons.js?v=202612141838
+12-16 06:59:01.063  5235  5260 D Capacitor: Handling local request: https://localhost/lib/face-api.js?v=202612141838
+12-16 06:59:01.064  5235  5261 D Capacitor: Handling local request: https://localhost/js/face.js?v=202612141838
+12-16 06:59:01.064  5235  5260 D Capacitor: Handling local request: https://localhost/js/img.js?v=202612141838
+12-16 06:59:01.064  5235  5260 D Capacitor: Handling local request: https://localhost/js/poster.js?v=202612141838
+12-16 06:59:01.064  5235  5267 D Capacitor: Handling local request: https://localhost/js/gdrive.js?v=202612141838
+12-16 06:59:01.064  5235  5260 D Capacitor: Handling local request: https://localhost/js/gauth.js?v=202612141838
+12-16 06:59:01.064  5235  5267 D Capacitor: Handling local request: https://localhost/js/native.js?v=202612141838
+12-16 06:59:01.065  5235  5267 D Capacitor: Handling local request: https://localhost/js/backend.js?v=202612141838
+12-16 06:59:01.065  5235  5261 D Capacitor: Handling local request: https://localhost/js/app.js?v=202612141838
+12-16 06:59:01.065  5235  5262 D Capacitor: Handling local request: https://localhost/js/mockdrive.js?v=202612141838
+12-16 06:59:01.065  5235  5260 D Capacitor: Handling local request: https://localhost/js/cloud.js?v=202612141838
+12-16 06:59:01.065  5235  5263 D Capacitor: Handling local request: https://localhost/lib/qrcode.js?v=202612141838
+12-16 06:59:01.123  5270  5286 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:59:01.174  5235  5235 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:59:01.175  5235  5235 V Capacitor: callback: 23517017, pluginId: TallaNative, methodName: addListener, methodData: {"eventName":"subscription"}
+12-16 06:59:01.177  5235  5235 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:59:01.178  5235  5235 V Capacitor: callback: 23517018, pluginId: TallaNative, methodName: takeLaunchUrl, methodData: {}
+12-16 06:59:01.179  5270  5286 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:59:01.181  5235  5235 I Capacitor/Console: File:  - Line 334 - Msg: {"url":""}
+12-16 06:59:01.182  5235  5235 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:59:01.182  5235  5235 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:59:01.183  5235  5235 V Capacitor: callback: 23517019, pluginId: TallaNative, methodName: products, methodData: {"ids":["com.tallaphoto.app.monthly","com.tallaphoto.app.yearly"]}
+12-16 06:59:01.183  5235  5235 V Capacitor: callback: 23517020, pluginId: TallaNative, methodName: info, methodData: {}
+12-16 06:59:01.184  5235  5260 D Capacitor: Handling local request: https://localhost/img/icon.svg
+12-16 06:59:01.201  5235  5291 D Capacitor: Sending plugin error: {"save":false,"callbackId":"23517019","pluginId":"TallaNative","methodName":"products","success":false,"error":{"message":"Google Play is not available","code":"store"}}
+12-16 06:59:01.205  5235  5235 E Capacitor/Console: File:  - Line 331 - Msg: [object Object]
+12-16 06:59:01.205  5235  5235 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:59:01.205  5235  5235 I Capacitor/Console: File:  - Line 334 - Msg: {"version":"1.0.0","build":"4","shot":"welcome","shotLang":"en","platform":"android"}
+12-16 06:59:01.205  5235  5235 V Capacitor: callback: 23517021, pluginId: TallaNative, methodName: entitlements, methodData: {}
+12-16 06:59:01.211  5235  5235 I Capacitor/Console: File:  - Line 334 - Msg: {"active":false,"status":"unavailable"}
+12-16 06:59:01.212  5235  5261 D Capacitor: Handling local request: https://localhost/img/wordmark-ar.svg
+12-16 06:59:01.212  5235  5261 D Capacitor: Handling local request: https://localhost/img/wordmark-en.svg
+12-16 06:59:01.212  5235  5261 D Capacitor: Handling local request: https://localhost/img/lockup.svg
+12-16 06:59:01.219  5270  5286 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:59:01.223  5235  5260 D Capacitor: Handling local request: https://localhost/fonts/web/corm-600.woff2
+12-16 06:59:01.224  5235  5260 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-400.woff2
+12-16 06:59:01.224  5235  5260 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-600.woff2
+12-16 06:59:21.213  5342  5364 E chromium: [1216/065921.213320:ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+12-16 06:59:21.213  5342  5364 I chromium: [1216/065921.213807:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-16 06:59:21.290  5342  5342 D Capacitor: Starting BridgeActivity
+12-16 06:59:21.298  5342  5342 D Capacitor: Registering plugin instance: CapacitorCookies
+12-16 06:59:21.301  5342  5342 D Capacitor: Registering plugin instance: WebView
+12-16 06:59:21.301  5342  5342 D Capacitor: Registering plugin instance: CapacitorHttp
+12-16 06:59:21.302  5342  5342 D Capacitor: Registering plugin instance: SystemBars
+12-16 06:59:21.304  5342  5342 D Capacitor: Registering plugin instance: TallaNative
+12-16 06:59:21.334  5342  5342 W Capacitor: Unable to read file at path public/plugins
+12-16 06:59:21.345  5342  5342 D Capacitor: Loading app at https://localhost
+12-16 06:59:21.368  5342  5342 D Capacitor: App started
+12-16 06:59:21.371  5342  5342 D Capacitor: App resumed
+12-16 06:59:21.378  5374  5393 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-16 06:59:21.378  5374  5393 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+12-16 06:59:21.396  5342  5371 D Capacitor: Handling local request: https://localhost/
+12-16 06:59:21.618  5342  5375 D Capacitor: Handling local request: https://localhost/fonts/web/plex-ar-400.woff2
+12-16 06:59:21.619  5342  5376 D Capacitor: Handling local request: https://localhost/fonts/web/reem-ar-600.woff2
+12-16 06:59:21.620  5342  5369 D Capacitor: Handling local request: https://localhost/styles.css?v=202612141838
+12-16 06:59:21.631  5342  5371 D Capacitor: Handling local request: https://localhost/lib/capacitor.js
+12-16 06:59:21.635  5342  5370 D Capacitor: Handling local request: https://localhost/js/config.js?v=202612141838
+12-16 06:59:21.648  5342  5368 D Capacitor: Handling local request: https://localhost/js/i18n.js?v=202612141838
+12-16 06:59:21.683  5374  5393 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-16 06:59:21.803  5342  5371 D Capacitor: Handling local request: https://localhost/lib/qrcode.js?v=202612141838
+12-16 06:59:21.803  5342  5369 D Capacitor: Handling local request: https://localhost/lib/face-api.js?v=202612141838
+12-16 06:59:21.803  5342  5371 D Capacitor: Handling local request: https://localhost/js/face.js?v=202612141838
+12-16 06:59:21.803  5342  5368 D Capacitor: Handling local request: https://localhost/js/img.js?v=202612141838
+12-16 06:59:21.804  5342  5370 D Capacitor: Handling local request: https://localhost/js/mockdrive.js?v=202612141838
+12-16 06:59:21.804  5342  5369 D Capacitor: Handling local request: https://localhost/js/gauth.js?v=202612141838
+12-16 06:59:21.804  5342  5369 D Capacitor: Handling local request: https://localhost/js/native.js?v=202612141838
+12-16 06:59:21.804  5342  5371 D Capacitor: Handling local request: https://localhost/js/poster.js?v=202612141838
+12-16 06:59:21.805  5342  5369 D Capacitor: Handling local request: https://localhost/js/backend.js?v=202612141838
+12-16 06:59:21.805  5342  5371 D Capacitor: Handling local request: https://localhost/js/app.js?v=202612141838
+12-16 06:59:21.805  5342  5370 D Capacitor: Handling local request: https://localhost/js/cloud.js?v=202612141838
+12-16 06:59:21.808  5342  5376 D Capacitor: Handling local request: https://localhost/js/icons.js?v=202612141838
+12-16 06:59:21.809  5342  5368 D Capacitor: Handling local request: https://localhost/js/gdrive.js?v=202612141838
+12-16 06:59:21.872  5374  5393 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:59:21.947  5342  5342 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:59:21.948  5342  5342 V Capacitor: callback: 49498451, pluginId: TallaNative, methodName: addListener, methodData: {"eventName":"subscription"}
+12-16 06:59:21.948  5342  5342 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:59:21.949  5342  5342 V Capacitor: callback: 49498452, pluginId: TallaNative, methodName: takeLaunchUrl, methodData: {}
+12-16 06:59:21.950  5374  5393 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:59:21.957  5342  5342 I Capacitor/Console: File:  - Line 334 - Msg: {"url":""}
+12-16 06:59:21.957  5342  5342 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:59:21.957  5342  5342 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:59:21.958  5342  5342 V Capacitor: callback: 49498453, pluginId: TallaNative, methodName: products, methodData: {"ids":["com.tallaphoto.app.monthly","com.tallaphoto.app.yearly"]}
+12-16 06:59:21.958  5342  5342 V Capacitor: callback: 49498454, pluginId: TallaNative, methodName: info, methodData: {}
+12-16 06:59:21.963  5342  5368 D Capacitor: Handling local request: https://localhost/img/icon.svg
+12-16 06:59:21.968  5342  5397 D Capacitor: Sending plugin error: {"save":false,"callbackId":"49498453","pluginId":"TallaNative","methodName":"products","success":false,"error":{"message":"Google Play is not available","code":"store"}}
+12-16 06:59:21.970  5342  5342 E Capacitor/Console: File:  - Line 331 - Msg: [object Object]
+12-16 06:59:21.970  5342  5342 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:59:21.970  5342  5342 V Capacitor: callback: 49498455, pluginId: TallaNative, methodName: entitlements, methodData: {}
+12-16 06:59:21.971  5342  5342 I Capacitor/Console: File:  - Line 334 - Msg: {"version":"1.0.0","build":"4","shot":"home","shotLang":"en","platform":"android"}
+12-16 06:59:21.974  5342  5342 I Capacitor/Console: File:  - Line 334 - Msg: {"active":false,"status":"unavailable"}
+12-16 06:59:21.974  5342  5368 D Capacitor: Handling local request: https://localhost/img/wordmark-ar.svg
+12-16 06:59:21.974  5342  5368 D Capacitor: Handling local request: https://localhost/img/wordmark-en.svg
+12-16 06:59:21.975  5342  5368 D Capacitor: Handling local request: https://localhost/img/lockup.svg
+12-16 06:59:21.987  5374  5393 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:59:22.005  5342  5368 D Capacitor: Handling local request: https://localhost/img/icon.svg
+12-16 06:59:22.007  5342  5368 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-600.woff2
+12-16 06:59:22.008  5342  5369 D Capacitor: Handling local request: https://localhost/fonts/web/corm-600.woff2
+12-16 06:59:22.008  5342  5368 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-400.woff2
+12-16 06:59:41.992  5464  5486 E chromium: [1216/065941.992388:ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+12-16 06:59:41.995  5464  5486 I chromium: [INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-16 06:59:42.071  5464  5464 D Capacitor: Starting BridgeActivity
+12-16 06:59:42.081  5464  5464 D Capacitor: Registering plugin instance: CapacitorCookies
+12-16 06:59:42.083  5464  5464 D Capacitor: Registering plugin instance: WebView
+12-16 06:59:42.083  5464  5464 D Capacitor: Registering plugin instance: CapacitorHttp
+12-16 06:59:42.084  5464  5464 D Capacitor: Registering plugin instance: SystemBars
+12-16 06:59:42.085  5464  5464 D Capacitor: Registering plugin instance: TallaNative
+12-16 06:59:42.116  5464  5464 W Capacitor: Unable to read file at path public/plugins
+12-16 06:59:42.128  5464  5464 D Capacitor: Loading app at https://localhost
+12-16 06:59:42.154  5464  5464 D Capacitor: App started
+12-16 06:59:42.157  5464  5464 D Capacitor: App resumed
+12-16 06:59:42.163  5492  5515 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-16 06:59:42.163  5492  5515 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+12-16 06:59:42.198  5464  5493 D Capacitor: Handling local request: https://localhost/
+12-16 06:59:42.403  5464  5496 D Capacitor: Handling local request: https://localhost/fonts/web/plex-ar-400.woff2
+12-16 06:59:42.409  5464  5493 D Capacitor: Handling local request: https://localhost/fonts/web/reem-ar-600.woff2
+12-16 06:59:42.413  5464  5490 D Capacitor: Handling local request: https://localhost/styles.css?v=202612141838
+12-16 06:59:42.429  5464  5507 D Capacitor: Handling local request: https://localhost/lib/capacitor.js
+12-16 06:59:42.430  5464  5508 D Capacitor: Handling local request: https://localhost/js/config.js?v=202612141838
+12-16 06:59:42.436  5464  5491 D Capacitor: Handling local request: https://localhost/js/i18n.js?v=202612141838
+12-16 06:59:42.514  5492  5515 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-16 06:59:42.625  5464  5493 D Capacitor: Handling local request: https://localhost/js/icons.js?v=202612141838
+12-16 06:59:42.626  5464  5493 D Capacitor: Handling local request: https://localhost/lib/qrcode.js?v=202612141838
+12-16 06:59:42.626  5464  5493 D Capacitor: Handling local request: https://localhost/lib/face-api.js?v=202612141838
+12-16 06:59:42.626  5464  5493 D Capacitor: Handling local request: https://localhost/js/face.js?v=202612141838
+12-16 06:59:42.627  5464  5508 D Capacitor: Handling local request: https://localhost/js/mockdrive.js?v=202612141838
+12-16 06:59:42.628  5464  5508 D Capacitor: Handling local request: https://localhost/js/gauth.js?v=202612141838
+12-16 06:59:42.628  5464  5508 D Capacitor: Handling local request: https://localhost/js/native.js?v=202612141838
+12-16 06:59:42.628  5464  5508 D Capacitor: Handling local request: https://localhost/js/cloud.js?v=202612141838
+12-16 06:59:42.628  5464  5508 D Capacitor: Handling local request: https://localhost/js/backend.js?v=202612141838
+12-16 06:59:42.629  5464  5508 D Capacitor: Handling local request: https://localhost/js/app.js?v=202612141838
+12-16 06:59:42.631  5464  5490 D Capacitor: Handling local request: https://localhost/js/poster.js?v=202612141838
+12-16 06:59:42.633  5464  5491 D Capacitor: Handling local request: https://localhost/js/gdrive.js?v=202612141838
+12-16 06:59:42.634  5464  5493 D Capacitor: Handling local request: https://localhost/js/img.js?v=202612141838
+12-16 06:59:42.689  5492  5515 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:59:42.734  5464  5464 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:59:42.736  5464  5464 V Capacitor: callback: 82923273, pluginId: TallaNative, methodName: addListener, methodData: {"eventName":"subscription"}
+12-16 06:59:42.736  5464  5464 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:59:42.736  5464  5464 V Capacitor: callback: 82923274, pluginId: TallaNative, methodName: takeLaunchUrl, methodData: {}
+12-16 06:59:42.739  5492  5515 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:59:42.741  5464  5464 I Capacitor/Console: File:  - Line 334 - Msg: {"url":""}
+12-16 06:59:42.741  5464  5464 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:59:42.742  5464  5464 V Capacitor: callback: 82923275, pluginId: TallaNative, methodName: products, methodData: {"ids":["com.tallaphoto.app.monthly","com.tallaphoto.app.yearly"]}
+12-16 06:59:42.742  5464  5464 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:59:42.742  5464  5464 V Capacitor: callback: 82923276, pluginId: TallaNative, methodName: info, methodData: {}
+12-16 06:59:42.744  5464  5490 D Capacitor: Handling local request: https://localhost/img/icon.svg
+12-16 06:59:42.752  5464  5519 D Capacitor: Sending plugin error: {"save":false,"callbackId":"82923275","pluginId":"TallaNative","methodName":"products","success":false,"error":{"message":"Google Play is not available","code":"store"}}
+12-16 06:59:42.756  5464  5464 E Capacitor/Console: File:  - Line 331 - Msg: [object Object]
+12-16 06:59:42.756  5464  5464 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 06:59:42.756  5464  5464 I Capacitor/Console: File:  - Line 334 - Msg: {"version":"1.0.0","build":"4","shot":"event","shotLang":"en","platform":"android"}
+12-16 06:59:42.757  5464  5464 V Capacitor: callback: 82923277, pluginId: TallaNative, methodName: entitlements, methodData: {}
+12-16 06:59:42.761  5464  5464 I Capacitor/Console: File:  - Line 334 - Msg: {"active":false,"status":"unavailable"}
+12-16 06:59:42.762  5464  5491 D Capacitor: Handling local request: https://localhost/img/wordmark-ar.svg
+12-16 06:59:42.762  5464  5491 D Capacitor: Handling local request: https://localhost/img/wordmark-en.svg
+12-16 06:59:42.762  5464  5496 D Capacitor: Handling local request: https://localhost/img/lockup.svg
+12-16 06:59:42.769  5492  5515 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 06:59:42.863  5464  5490 D Capacitor: Handling local request: https://localhost/img/icon.svg
+12-16 06:59:42.863  5464  5490 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-600.woff2
+12-16 06:59:42.867  5464  5491 D Capacitor: Handling local request: https://localhost/fonts/web/corm-600.woff2
+12-16 06:59:42.867  5464  5490 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-400.woff2
+12-16 06:59:42.867  5464  5491 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-700.woff2
+12-16 06:59:42.868  5464  5493 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-500.woff2
+12-16 07:00:02.203  5580  5602 E chromium: [1216/070002.203161:ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+12-16 07:00:02.203  5580  5602 I chromium: [1216/070002.203385:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-16 07:00:02.242  5580  5612 E chromium: [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+12-16 07:00:02.243  5580  5606 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.tallaphoto.app/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+12-16 07:00:02.243  5580  5606 E chromium: [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+12-16 07:00:02.272  5580  5580 D Capacitor: Starting BridgeActivity
+12-16 07:00:02.281  5580  5580 D Capacitor: Registering plugin instance: CapacitorCookies
+12-16 07:00:02.283  5580  5580 D Capacitor: Registering plugin instance: WebView
+12-16 07:00:02.283  5580  5580 D Capacitor: Registering plugin instance: CapacitorHttp
+12-16 07:00:02.284  5580  5580 D Capacitor: Registering plugin instance: SystemBars
+12-16 07:00:02.286  5580  5580 D Capacitor: Registering plugin instance: TallaNative
+12-16 07:00:02.315  5580  5580 W Capacitor: Unable to read file at path public/plugins
+12-16 07:00:02.327  5580  5580 D Capacitor: Loading app at https://localhost
+12-16 07:00:02.356  5616  5630 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-16 07:00:02.356  5616  5630 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+12-16 07:00:02.358  5580  5580 D Capacitor: App started
+12-16 07:00:02.361  5580  5580 D Capacitor: App resumed
+12-16 07:00:02.383  5580  5612 D Capacitor: Handling local request: https://localhost/
+12-16 07:00:02.647  5580  5606 D Capacitor: Handling local request: https://localhost/fonts/web/plex-ar-400.woff2
+12-16 07:00:02.655  5580  5607 D Capacitor: Handling local request: https://localhost/fonts/web/reem-ar-600.woff2
+12-16 07:00:02.659  5580  5612 D Capacitor: Handling local request: https://localhost/styles.css?v=202612141838
+12-16 07:00:02.663  5580  5613 D Capacitor: Handling local request: https://localhost/lib/capacitor.js
+12-16 07:00:02.664  5580  5609 D Capacitor: Handling local request: https://localhost/js/config.js?v=202612141838
+12-16 07:00:02.665  5580  5608 D Capacitor: Handling local request: https://localhost/js/i18n.js?v=202612141838
+12-16 07:00:02.728  5616  5630 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-16 07:00:02.878  5580  5612 D Capacitor: Handling local request: https://localhost/js/icons.js?v=202612141838
+12-16 07:00:02.879  5580  5613 D Capacitor: Handling local request: https://localhost/lib/face-api.js?v=202612141838
+12-16 07:00:02.879  5580  5613 D Capacitor: Handling local request: https://localhost/js/face.js?v=202612141838
+12-16 07:00:02.879  5580  5613 D Capacitor: Handling local request: https://localhost/js/img.js?v=202612141838
+12-16 07:00:02.880  5580  5609 D Capacitor: Handling local request: https://localhost/js/poster.js?v=202612141838
+12-16 07:00:02.880  5580  5612 D Capacitor: Handling local request: https://localhost/js/gdrive.js?v=202612141838
+12-16 07:00:02.880  5580  5608 D Capacitor: Handling local request: https://localhost/js/native.js?v=202612141838
+12-16 07:00:02.880  5580  5612 D Capacitor: Handling local request: https://localhost/js/cloud.js?v=202612141838
+12-16 07:00:02.880  5580  5607 D Capacitor: Handling local request: https://localhost/lib/qrcode.js?v=202612141838
+12-16 07:00:02.881  5580  5607 D Capacitor: Handling local request: https://localhost/js/app.js?v=202612141838
+12-16 07:00:02.884  5580  5609 D Capacitor: Handling local request: https://localhost/js/gauth.js?v=202612141838
+12-16 07:00:02.884  5580  5608 D Capacitor: Handling local request: https://localhost/js/backend.js?v=202612141838
+12-16 07:00:02.884  5580  5613 D Capacitor: Handling local request: https://localhost/js/mockdrive.js?v=202612141838
+12-16 07:00:02.924  5616  5630 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 07:00:02.970  5580  5580 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 07:00:02.973  5616  5630 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 07:00:02.973  5580  5580 V Capacitor: callback: 133950998, pluginId: TallaNative, methodName: addListener, methodData: {"eventName":"subscription"}
+12-16 07:00:02.974  5580  5580 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 07:00:02.974  5580  5580 V Capacitor: callback: 133950999, pluginId: TallaNative, methodName: takeLaunchUrl, methodData: {}
+12-16 07:00:02.977  5580  5606 D Capacitor: Handling local request: https://localhost/img/icon.svg
+12-16 07:00:02.980  5580  5580 I Capacitor/Console: File:  - Line 334 - Msg: {"url":""}
+12-16 07:00:02.981  5580  5580 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 07:00:02.981  5580  5580 V Capacitor: callback: 133951000, pluginId: TallaNative, methodName: products, methodData: {"ids":["com.tallaphoto.app.monthly","com.tallaphoto.app.yearly"]}
+12-16 07:00:02.982  5580  5580 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 07:00:02.982  5580  5580 V Capacitor: callback: 133951001, pluginId: TallaNative, methodName: info, methodData: {}
+12-16 07:00:02.989  5580  5635 D Capacitor: Sending plugin error: {"save":false,"callbackId":"133951000","pluginId":"TallaNative","methodName":"products","success":false,"error":{"message":"Google Play is not available","code":"store"}}
+12-16 07:00:02.990  5580  5580 E Capacitor/Console: File:  - Line 331 - Msg: [object Object]
+12-16 07:00:02.990  5580  5580 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 07:00:02.991  5580  5580 V Capacitor: callback: 133951002, pluginId: TallaNative, methodName: entitlements, methodData: {}
+12-16 07:00:02.991  5580  5580 I Capacitor/Console: File:  - Line 334 - Msg: {"version":"1.0.0","build":"4","shot":"poster","shotLang":"en","platform":"android"}
+12-16 07:00:02.995  5580  5580 I Capacitor/Console: File:  - Line 334 - Msg: {"active":false,"status":"unavailable"}
+12-16 07:00:02.995  5580  5607 D Capacitor: Handling local request: https://localhost/img/wordmark-ar.svg
+12-16 07:00:02.996  5580  5607 D Capacitor: Handling local request: https://localhost/img/wordmark-en.svg
+12-16 07:00:02.996  5580  5606 D Capacitor: Handling local request: https://localhost/img/lockup.svg
+12-16 07:00:03.003  5616  5630 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 07:00:03.068  5580  5606 D Capacitor: Handling local request: https://localhost/img/icon.svg
+12-16 07:00:03.073  5580  5606 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-600.woff2
+12-16 07:00:03.075  5580  5607 D Capacitor: Handling local request: https://localhost/fonts/web/corm-600.woff2
+12-16 07:00:03.079  5580  5606 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-400.woff2
+12-16 07:00:03.080  5580  5606 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-500.woff2
+12-16 07:00:03.080  5580  5608 D Capacitor: Handling local request: https://localhost/fonts/PlayfairDisplay-VF.ttf
+12-16 07:00:03.080  5580  5606 D Capacitor: Handling local request: https://localhost/fonts/IBMPlexSansArabic-SemiBold.ttf
+12-16 07:00:03.080  5580  5608 D Capacitor: Handling local request: https://localhost/fonts/PlayfairDisplay-Italic-VF.ttf
+12-16 07:00:03.081  5580  5606 D Capacitor: Handling local request: https://localhost/fonts/IBMPlexSansArabic-Regular.ttf
+12-16 07:00:22.861  5685  5709 E chromium: [1216/070022.861418:ERROR:variations_seed_loader.cc(37)] Seed missing signature.
+12-16 07:00:22.863  5685  5709 I chromium: [1216/070022.863112:INFO:variations_seed_loader.cc(66)] Failed to open file for reading.: No such file or directory (2)
+12-16 07:00:22.995  5685  5685 D Capacitor: Starting BridgeActivity
+12-16 07:00:23.004  5685  5685 D Capacitor: Registering plugin instance: CapacitorCookies
+12-16 07:00:23.006  5685  5685 D Capacitor: Registering plugin instance: WebView
+12-16 07:00:23.007  5685  5685 D Capacitor: Registering plugin instance: CapacitorHttp
+12-16 07:00:23.008  5685  5685 D Capacitor: Registering plugin instance: SystemBars
+12-16 07:00:23.010  5685  5685 D Capacitor: Registering plugin instance: TallaNative
+12-16 07:00:23.042  5685  5685 W Capacitor: Unable to read file at path public/plugins
+12-16 07:00:23.056  5685  5685 D Capacitor: Loading app at https://localhost
+12-16 07:00:23.085  5685  5685 D Capacitor: App started
+12-16 07:00:23.088  5685  5685 D Capacitor: App resumed
+12-16 07:00:23.099  5715  5739 W chromium: [WARNING:runtime_features.cc(694)] SharedStorage for M118+ cannot be enabled in this configuration. Use --enable-features=SharedStorageAPI,SharedStorageAPIM118 in addition.
+12-16 07:00:23.099  5715  5739 W chromium: [WARNING:runtime_features.cc(730)] AttributionReportingCrossAppWeb cannot be enabled in this configuration. Use --enable-features=ConversionMeasurement,AttributionReportingCrossAppWeb in addition.
+12-16 07:00:23.100  5685  5718 D Capacitor: Handling local request: https://localhost/
+12-16 07:00:23.357  5685  5718 D Capacitor: Handling local request: https://localhost/fonts/web/plex-ar-400.woff2
+12-16 07:00:23.368  5685  5713 D Capacitor: Handling local request: https://localhost/fonts/web/reem-ar-600.woff2
+12-16 07:00:23.369  5685  5720 D Capacitor: Handling local request: https://localhost/styles.css?v=202612141838
+12-16 07:00:23.370  5685  5723 D Capacitor: Handling local request: https://localhost/lib/capacitor.js
+12-16 07:00:23.386  5685  5719 D Capacitor: Handling local request: https://localhost/js/config.js?v=202612141838
+12-16 07:00:23.409  5685  5714 D Capacitor: Handling local request: https://localhost/js/i18n.js?v=202612141838
+12-16 07:00:23.457  5715  5739 I chromium: [INFO:viewport_data.cc(133)] E2E_Used ViewportFitCover
+12-16 07:00:23.672  5685  5723 D Capacitor: Handling local request: https://localhost/js/icons.js?v=202612141838
+12-16 07:00:23.673  5685  5723 D Capacitor: Handling local request: https://localhost/lib/qrcode.js?v=202612141838
+12-16 07:00:23.673  5685  5723 D Capacitor: Handling local request: https://localhost/lib/face-api.js?v=202612141838
+12-16 07:00:23.674  5685  5723 D Capacitor: Handling local request: https://localhost/js/face.js?v=202612141838
+12-16 07:00:23.674  5685  5723 D Capacitor: Handling local request: https://localhost/js/img.js?v=202612141838
+12-16 07:00:23.674  5685  5713 D Capacitor: Handling local request: https://localhost/js/poster.js?v=202612141838
+12-16 07:00:23.675  5685  5713 D Capacitor: Handling local request: https://localhost/js/mockdrive.js?v=202612141838
+12-16 07:00:23.675  5685  5713 D Capacitor: Handling local request: https://localhost/js/gauth.js?v=202612141838
+12-16 07:00:23.675  5685  5713 D Capacitor: Handling local request: https://localhost/js/native.js?v=202612141838
+12-16 07:00:23.676  5685  5719 D Capacitor: Handling local request: https://localhost/js/backend.js?v=202612141838
+12-16 07:00:23.676  5685  5719 D Capacitor: Handling local request: https://localhost/js/app.js?v=202612141838
+12-16 07:00:23.679  5685  5720 D Capacitor: Handling local request: https://localhost/js/cloud.js?v=202612141838
+12-16 07:00:23.681  5685  5723 D Capacitor: Handling local request: https://localhost/js/gdrive.js?v=202612141838
+12-16 07:00:23.736  5715  5739 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 07:00:23.785  5685  5685 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 07:00:23.787  5685  5685 V Capacitor: callback: 59606209, pluginId: TallaNative, methodName: addListener, methodData: {"eventName":"subscription"}
+12-16 07:00:23.787  5685  5685 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 07:00:23.789  5685  5685 V Capacitor: callback: 59606210, pluginId: TallaNative, methodName: takeLaunchUrl, methodData: {}
+12-16 07:00:23.791  5715  5739 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 07:00:23.793  5685  5685 I Capacitor/Console: File:  - Line 334 - Msg: {"url":""}
+12-16 07:00:23.793  5685  5685 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 07:00:23.794  5685  5685 V Capacitor: callback: 59606211, pluginId: TallaNative, methodName: products, methodData: {"ids":["com.tallaphoto.app.monthly","com.tallaphoto.app.yearly"]}
+12-16 07:00:23.795  5685  5685 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 07:00:23.796  5685  5685 V Capacitor: callback: 59606212, pluginId: TallaNative, methodName: info, methodData: {}
+12-16 07:00:23.797  5685  5713 D Capacitor: Handling local request: https://localhost/img/icon.svg
+12-16 07:00:23.802  5685  5744 D Capacitor: Sending plugin error: {"save":false,"callbackId":"59606211","pluginId":"TallaNative","methodName":"products","success":false,"error":{"message":"Google Play is not available","code":"store"}}
+12-16 07:00:23.804  5685  5685 E Capacitor/Console: File:  - Line 331 - Msg: [object Object]
+12-16 07:00:23.804  5685  5685 I Capacitor/Console: File:  - Line 350 - Msg: [object Object]
+12-16 07:00:23.805  5685  5685 I Capacitor/Console: File:  - Line 334 - Msg: {"version":"1.0.0","build":"4","shot":"plans","shotLang":"en","platform":"android"}
+12-16 07:00:23.805  5685  5685 V Capacitor: callback: 59606213, pluginId: TallaNative, methodName: entitlements, methodData: {}
+12-16 07:00:23.812  5685  5714 D Capacitor: Handling local request: https://localhost/img/wordmark-ar.svg
+12-16 07:00:23.812  5685  5685 I Capacitor/Console: File:  - Line 334 - Msg: {"active":false,"status":"unavailable"}
+12-16 07:00:23.813  5685  5714 D Capacitor: Handling local request: https://localhost/img/wordmark-en.svg
+12-16 07:00:23.813  5685  5714 D Capacitor: Handling local request: https://localhost/img/lockup.svg
+12-16 07:00:23.819  5715  5739 I chromium: [INFO:document_style_environment_variables.cc(104)] E2E_Used SafeAreaInsetBottom
+12-16 07:00:23.833  5685  5713 D Capacitor: Handling local request: https://localhost/img/icon.svg
+12-16 07:00:23.840  5685  5713 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-600.woff2
+12-16 07:00:23.841  5685  5720 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-400.woff2
+12-16 07:00:23.841  5685  5718 D Capacitor: Handling local request: https://localhost/fonts/web/plex-lat-700.woff2
+12-16 07:00:23.843  5685  5714 D Capacitor: Handling local request: https://localhost/fonts/web/corm-600.woff2
